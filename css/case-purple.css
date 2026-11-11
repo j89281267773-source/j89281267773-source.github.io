@@ -1,0 +1,269 @@
+/* ---------- Case: Purple Aesthetics ----------
+   Page-specific layout, loaded after style.css.
+   Figma frame 101:1441, 1440 wide. Underlying grid: 4 columns x 345px with
+   20px gutters edge to edge; the page padding (--pad) only insets the first
+   column of text/media where the design does so. All classes are .pa-*. */
+
+.pa-page {
+  --pa-purple: #846fab;
+  --pa-lilac: #9e9ef2;
+  --pa-lilac-2: #9c9cef;
+  --pa-grey: #b1b0b0;
+  --pa-label-bg: rgba(51, 51, 51, 0.74);
+  --pa-gap: 20px;
+  display: block;
+  min-height: 100vh;
+  padding: 100px 0 60px;
+  background: #000;
+  color: #fff;
+  font-family: var(--text);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.37;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+/* the shared top bar assumes a white page; this page is black */
+.topbar { color: #fff; }
+
+.pa-wrap { max-width: 1440px; margin: 0 auto; }
+.pa-page p { text-wrap: pretty; }
+.pa-page img { width: 100%; height: auto; }
+.pa-page figure { margin: 0; }
+
+/* 4-column design grid */
+.pa-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--pa-gap);
+  align-items: start;
+}
+
+/* ---------- type ---------- */
+.pa-h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(30px, 3.333vw, 48px);
+  line-height: 0.975;
+  letter-spacing: -0.02em;          /* -0.96px at 48px */
+  color: var(--pa-purple);
+}
+.pa-h2 + p { margin-top: 45px; }
+.pa-page p + p { margin-top: 20px; }
+
+/* ---------- 01 hero ---------- */
+.pa-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 var(--pad);
+  text-align: center;
+}
+.pa-eyebrow { font-weight: 700; color: var(--pa-grey); }
+.pa-title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(30px, 4.444vw, 64px);
+  line-height: 1.2;
+  letter-spacing: -0.032em;         /* -2.048px at 64px */
+  color: var(--pa-purple);
+}
+.pa-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 48px;
+  margin-top: 1px;
+  font-weight: 700;
+  color: var(--pa-grey);
+  text-transform: uppercase;
+}
+.pa-meta li { display: flex; gap: 10px; }
+
+/* ---------- 02 the idea ---------- */
+.pa-idea { margin-top: 164px; }
+.pa-idea__lightning { grid-column: 1; padding-left: var(--pad); }
+.pa-idea__lightning img { aspect-ratio: 281 / 241; object-fit: cover; }
+.pa-idea__caption {
+  margin-top: 51px;
+  font-size: 10px;
+  line-height: 1.34;
+  color: var(--pa-purple);
+  text-align: right;
+  text-transform: lowercase;
+}
+.pa-idea__structure { grid-column: 2; }
+.pa-idea__structure img { aspect-ratio: 345 / 359; object-fit: cover; }
+.pa-idea__text { grid-column: 3; margin-top: -9px; }
+.pa-idea__text .pa-h2 { max-width: 311px; }
+.pa-idea__text p { max-width: 345px; }
+
+/* ---------- 03 always somewhere between ---------- */
+.pa-between { margin-top: 180px; padding: 0 var(--pad); }
+.pa-between__inner { max-width: 1074px; margin: 0 auto; }
+.pa-between__head {
+  display: grid;
+  grid-template-columns: minmax(0, 548fr) minmax(0, 526fr);
+  align-items: start;
+}
+.pa-between__head .pa-h2 { max-width: 469px; }
+.pa-between__head p { max-width: 345px; margin-top: 20px; }
+.pa-chapters {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 88px;
+}
+.pa-chapter img { aspect-ratio: 196 / 322; object-fit: cover; }
+.pa-chapter figcaption {
+  margin-top: 19px;
+  color: var(--pa-lilac);
+  text-transform: lowercase;
+}
+.pa-chapter__sub { font-size: 10px; }
+
+/* ---------- 04 visual direction ---------- */
+.pa-visual { margin-top: 171px; }
+.pa-visual__top { grid-template-rows: auto 1fr; row-gap: 50px; }
+.pa-visual__title {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  padding-left: var(--pad);
+  max-width: calc(469px + var(--pad));
+}
+.pa-visual__portrait { grid-column: 3 / 5; grid-row: 1 / 3; margin-top: 9px; }
+.pa-visual__portrait img { aspect-ratio: 710 / 287; object-fit: cover; }
+.pa-visual__p1 { grid-column: 1; grid-row: 2; padding-left: var(--pad); }
+.pa-visual__p2 { grid-column: 2; grid-row: 2; max-width: 345px; }
+.pa-page .pa-visual__p2 { margin-top: 0; }
+
+.pa-visual__row {
+  position: relative;
+  margin-top: var(--pa-gap);
+  margin-bottom: 6.18%;             /* the light strip hangs 89px below the row at 1440 */
+}
+.pa-tile { position: relative; }
+.pa-tile img { aspect-ratio: 345 / 557; object-fit: cover; }
+.pa-principle {
+  position: absolute;
+  width: 182px;
+  min-height: 92px;
+  padding: 10px 21px;
+  background: var(--pa-label-bg);
+  color: var(--pa-lilac-2);
+}
+.pa-principle--tr { top: 0; right: 0; }
+.pa-principle--bl { bottom: 0; left: 0; }
+.pa-principle--br { bottom: 0; right: 0; }
+.pa-page .pa-principle p { margin: 0; }
+.pa-principle p:last-child { font-size: 10px; color: #fff; }
+.pa-visual__light {
+  position: absolute;
+  left: 30.49%;
+  top: 64.81%;
+  width: 52.92%;
+  aspect-ratio: 762 / 285;
+  overflow: hidden;
+}
+.pa-visual__light img {
+  position: absolute;
+  left: -13.47%;
+  top: -27.93%;
+  width: 113.41%;
+  height: 202.14%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* ---------- 05 final website ---------- */
+.pa-final { margin-top: 180px; }
+.pa-final__title {
+  margin-left: -1.39vw;             /* -20px at 1440: the F is cut by the page edge in the design */
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(64px, 17.57vw, 253px);
+  line-height: 0.8;
+  letter-spacing: -0.032em;         /* -8.096px at 253px */
+  color: #fff;
+  white-space: nowrap;
+}
+.pa-final__title span { display: block; }
+.pa-final__accent { color: var(--pa-purple); }
+.pa-final__preview {
+  margin: 179px var(--pad) 0;
+  aspect-ratio: 1312 / 704;
+  overflow: auto;
+  background: #030007;
+}
+.pa-final__preview img { display: block; }
+
+/* ---------- 06 outro + footer ---------- */
+.pa-outro { margin-top: 90px; }
+.pa-outro__title {
+  grid-column: 1 / 3;
+  padding-left: var(--pad);
+  max-width: calc(545px + var(--pad));
+  color: #fff;
+}
+.pa-outro__accent { display: block; color: var(--pa-lilac); }
+.pa-outro__text { grid-column: 3; max-width: 345px; margin-top: 4px; }
+
+.pa-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 136px;
+  padding: 0 var(--pad);
+  text-transform: lowercase;
+}
+.pa-footer a:hover { color: var(--pa-lilac); }
+.pa-arrow-up { display: inline-block; transform: rotate(-90deg); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .pa-page { padding-top: 88px; }
+  .pa-grid { grid-template-columns: 1fr; row-gap: 24px; padding: 0 var(--pad); }
+  .pa-idea__lightning, .pa-idea__structure, .pa-idea__text,
+  .pa-visual__title, .pa-visual__portrait, .pa-visual__p1, .pa-visual__p2,
+  .pa-outro__title, .pa-outro__text { grid-column: auto; grid-row: auto; padding-left: 0; max-width: none; }
+  .pa-idea { margin-top: 96px; }
+  .pa-idea__text { margin-top: 0; }
+  .pa-idea__text .pa-h2, .pa-idea__text p, .pa-between__head .pa-h2, .pa-between__head p { max-width: none; }
+  .pa-idea__caption { margin-top: 12px; }
+  .pa-h2 + p { margin-top: 24px; }
+  .pa-between { margin-top: 120px; }
+  .pa-between__head { grid-template-columns: 1fr; row-gap: 24px; }
+  .pa-between__head p { margin-top: 0; }
+  .pa-chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+  .pa-chapter figcaption { margin-top: 10px; }
+  .pa-visual { margin-top: 120px; }
+  .pa-visual__top { grid-template-rows: none; row-gap: 24px; }
+  .pa-visual__portrait { margin-top: 0; }
+  .pa-visual__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--pa-gap);
+    margin-bottom: 0;
+  }
+  .pa-visual__light { position: relative; left: 0; top: 0; grid-column: 1 / -1; width: 100%; }
+  .pa-principle { width: 60%; min-height: 0; padding: 8px 12px; font-size: 14px; }
+  .pa-final { margin-top: 120px; }
+  .pa-final__preview { margin-top: 48px; }
+  .pa-outro { margin-top: 64px; }
+  .pa-outro__text { margin-top: 0; }
+  .pa-footer { margin-top: 80px; }
+}
+
+@media (max-width: 600px) {
+  .pa-page { padding: 80px 0 40px; }
+  .pa-meta { gap: 6px 24px; }
+  .pa-idea { margin-top: 72px; }
+  .pa-between, .pa-visual, .pa-final { margin-top: 80px; }
+  .pa-chapters, .pa-visual__row { gap: 12px; }
+  .pa-chapters { margin-top: 32px; }
+  .pa-principle { width: 70%; padding: 6px 10px; font-size: 12px; }
+  .pa-final__preview { margin-top: 24px; }
+  .pa-outro { margin-top: 48px; }
+  .pa-footer { margin-top: 56px; }
+}

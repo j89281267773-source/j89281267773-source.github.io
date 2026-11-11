@@ -1,0 +1,4 @@
+.DS_Store
+.claude/
+# original full-size exports from Figma; the site uses the compressed copies in assets/
+assets/figma/

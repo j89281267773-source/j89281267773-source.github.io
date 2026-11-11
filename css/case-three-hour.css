@@ -1,0 +1,153 @@
+/* Case: 3-Hour Design Challenge (Figma 101:1181, 1440 wide).
+   Shared tokens (--display, --text, --red, --ink, --mute, --pad) come from style.css.
+   Desktop placement mirrors the Figma 8-column grid of the 1312px content area:
+   a 0–345 | b 484–646 | c 666–829 | d 849–1011 | e 1031–1194 | f 1213–1312, gaps 20. */
+
+.th { max-width: 1440px; margin: 0 auto; padding: 100px var(--pad) 60px; }
+
+/* ---------- type ---------- */
+.th-h2 {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(30px, 3.34vw, 48px); line-height: 1.05;
+  letter-spacing: -0.02em;                 /* -0.96px at 48px */
+  color: var(--ink); text-transform: uppercase;
+}
+.th-red { color: var(--red); }
+.th-p {
+  font-family: var(--text); font-weight: 400;
+  font-size: 16px; line-height: 1.375;
+  color: var(--mute); max-width: 345px; text-wrap: balance;
+}
+.th-note {
+  font-family: var(--text); font-weight: 400;
+  font-size: 10px; line-height: normal;
+  color: var(--red); text-transform: lowercase;
+}
+.th-challenge__note, .th-invisible__h { text-align: right; }
+
+/* ---------- hero ---------- */
+.th-hero { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.th-hero__eyebrow, .th-hero__meta {
+  font-family: var(--text); font-weight: 700; font-size: 16px; line-height: normal;
+  color: var(--mute); text-transform: uppercase;
+}
+.th-hero__title {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(34px, 4.45vw, 64px); line-height: 1.05;
+  letter-spacing: -0.032em;                /* -2.048px at 64px */
+  color: var(--red); text-transform: uppercase; text-wrap: balance;
+}
+.th-hero__meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 48px; margin-top: 1px; }
+.th-hero__meta div { display: flex; gap: 10px; }
+
+/* ---------- media ---------- */
+.th-figure img { width: 100%; height: auto; object-fit: cover; }
+.th-challenge__img img { aspect-ratio: 646 / 241; object-position: bottom; }
+.th-concept__img { position: relative; width: 386px; max-width: 100%; aspect-ratio: 386 / 373; overflow: hidden; }
+.th-concept__img img { position: absolute; left: -20.32%; top: -12.3%; width: 123.58%; height: 127.88%; max-width: none; }
+.th-refs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.th-ref img { aspect-ratio: 162 / 164; }
+.th-ref--typography img { object-position: bottom; }
+.th-ref figcaption { margin-top: 10px; line-height: 1.2; }
+.th-composition__img img { aspect-ratio: 646 / 969; }
+
+.th-principles { display: grid; grid-template-columns: minmax(0, 163fr) minmax(0, 345fr); gap: 20px; }
+.th-principles dt {
+  font-family: var(--display); font-weight: 700; font-size: 16px; line-height: 1.05;
+  letter-spacing: -0.02em;                 /* -0.32px */
+  color: var(--ink); text-transform: uppercase; padding-top: 6px;
+}
+
+/* ---------- FINAL WEBSITE ---------- */
+.th-final { margin-inline: calc(-1 * var(--pad)); overflow: hidden; }
+.th-final__text {
+  font-family: var(--display); font-weight: 700;
+  font-size: min(17.57vw, 253px); line-height: 0.8;
+  letter-spacing: -0.032em;                /* -8.096px at 253px */
+  color: var(--ink); text-transform: uppercase; white-space: nowrap;
+  text-indent: -0.079em;                   /* the frame starts 20px inside the first letter */
+}
+.th-final__text::first-line { color: var(--red); }
+
+.th-site { display: block; background: #f7f4ef; overflow: hidden; }
+.th-site img { width: 100%; height: auto; }
+
+.th-outro__h { max-width: 545px; }
+
+/* ---------- footer ---------- */
+.th-footer {
+  display: flex; justify-content: space-between; gap: 16px;
+  font-family: var(--text); font-size: 16px; line-height: normal;
+  color: var(--mute); text-transform: lowercase;
+}
+.th-up { display: inline-block; transform: rotate(-90deg); }
+
+/* ---------- desktop: Figma grid placement ---------- */
+@media (min-width: 901px) {
+  .th-grid {
+    display: grid;
+    grid-template-columns:
+      [a] minmax(0, 345fr) [a-end] minmax(0, 99fr)
+      [b] minmax(0, 162fr) [c] minmax(0, 163fr) [d] minmax(0, 162fr)
+      [e] minmax(0, 163fr) [f] minmax(0, 98fr) [end];
+    column-gap: 20px;
+    align-items: start;
+  }
+
+  .th-challenge { margin-top: 180px; grid-template-rows: auto 1fr; }
+  .th-challenge__h { grid-column: a / b; grid-row: 1; line-height: 0.975; }
+  .th-challenge__p { grid-column: a / a-end; grid-row: 2; margin-top: 50px; }
+  .th-challenge__note { grid-column: b / c; grid-row: 1; margin-top: 5px; }
+  .th-challenge__img { grid-column: c / end; grid-row: 1 / 3; margin-top: 9px; }
+
+  .th-concept { margin-top: 170px; grid-template-rows: auto auto 1fr; }
+  .th-concept__h { grid-column: a / b; grid-row: 1; }
+  .th-concept__p1 { grid-column: a / a-end; grid-row: 2; margin-top: 46px; }
+  .th-concept__p2 { grid-column: a / a-end; grid-row: 3; margin-top: 20px; }
+  .th-concept__img { grid-column: a-end / d; grid-row: 1 / 4; justify-self: end; margin-top: 9px; }
+  .th-invisible { grid-column: d / end; grid-row: 1 / 4; margin-top: 286px; }
+  .th-invisible__p { margin-top: 46px; }
+
+  .th-visual { margin-top: 180px; grid-template-rows: auto auto 1fr; }
+  .th-visual__h { grid-column: a / b; grid-row: 1; }
+  .th-visual__p1 { grid-column: a / a-end; grid-row: 2; margin-top: 46px; }
+  .th-visual__p2 { grid-column: a / a-end; grid-row: 3; margin-top: 20px; }
+  .th-refs { grid-column: b / f; grid-row: 2 / 4; margin-top: 51px; }
+
+  .th-composition { margin-top: 166px; grid-template-rows: auto auto auto 1fr; }
+  .th-composition__h { grid-column: c / end; grid-row: 1; }
+  .th-composition__p1 { grid-column: c / e; grid-row: 2; margin-top: 46px; }
+  .th-composition__p2 { grid-column: c / e; grid-row: 3; margin-top: 40px; }
+  .th-principles { grid-column: c / f; grid-row: 4; margin-top: 20px; }
+  .th-composition__img { grid-column: a / c; grid-row: 1 / 5; margin-top: 9px; }
+
+  .th-final { margin-top: 180px; }
+  .th-site { margin-top: 180px; }
+
+  .th-outro { margin-top: 180px; }
+  .th-outro__h { grid-column: a / c; grid-row: 1; }
+  .th-outro__p { grid-column: c / e; grid-row: 1; margin-top: 2px; }
+
+  .th-footer { margin-top: 160px; }
+}
+
+/* ---------- tablet and below: single column ---------- */
+@media (max-width: 900px) {
+  .th-section, .th-site, .th-footer { margin-top: 96px; }
+  .th-h2 + .th-p { margin-top: 24px; }
+  .th-p + .th-p { margin-top: 20px; }
+  .th-figure, .th-refs, .th-principles, .th-invisible { margin-top: 32px; }
+  .th-challenge__note { margin-top: 24px; }
+  .th-challenge__img { margin-top: 8px; }
+  .th-refs .th-figure { margin-top: 0; }
+  .th-refs { max-width: 710px; }
+}
+
+@media (max-width: 600px) {
+  .th { padding-top: 88px; }
+  .th-section, .th-site, .th-footer { margin-top: 64px; }
+  .th-refs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .th-principles { display: block; }
+  .th-principles dd { margin: 6px 0 20px; }
+  .th-principles dd:last-child { margin-bottom: 0; }
+}
