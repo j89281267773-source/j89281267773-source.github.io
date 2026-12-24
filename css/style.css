@@ -370,7 +370,7 @@ dl, dd, figure, h1, h2, h3, h4, p { margin: 0; }
 .reveal.is-in { opacity: 1; transform: none; }
 .work-preview {
   position: fixed; left: 0; top: 0; z-index: 15;
-  width: clamp(200px, 22vw, 320px); aspect-ratio: 16 / 10;
+  width: clamp(180px, 18vw, 260px); aspect-ratio: 16 / 10;
   overflow: hidden; background: #fff;
   box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
   opacity: 0; transform: translate(var(--x, 0px), var(--y, 0px)) scale(.96);

@@ -202,9 +202,9 @@ if (workToggle) {
     box.style.setProperty('--x', cx.toFixed(1) + 'px'); box.style.setProperty('--y', cy.toFixed(1) + 'px');
     if (on || Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) raf = requestAnimationFrame(tick); else raf = 0;
   };
-  const place = (e) => { tx = e.clientX + 28; ty = e.clientY - 60; if (!raf) raf = requestAnimationFrame(tick); };
+  const place = (e) => { tx = e.clientX + 36; ty = e.clientY + 24; if (!raf) raf = requestAnimationFrame(tick); };
   links.forEach((a) => {
-    a.addEventListener('mouseenter', (e) => { img.src = a.dataset.preview; on = true; cx = e.clientX + 28; cy = e.clientY - 60; place(e); box.classList.add('is-on'); });
+    a.addEventListener('mouseenter', (e) => { img.src = a.dataset.preview; on = true; cx = e.clientX + 36; cy = e.clientY + 24; place(e); box.classList.add('is-on'); });
     a.addEventListener('mousemove', place);
     a.addEventListener('mouseleave', () => { on = false; box.classList.remove('is-on'); });
   });
