@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400&display=swap");
 /* Case: 3-Hour Design Challenge (Figma 101:1181, 1440 wide).
    Shared tokens (--display, --text, --red, --ink, --mute, --pad) come from style.css.
    Desktop placement mirrors the Figma 8-column grid of the 1312px content area:
@@ -49,7 +50,23 @@
 .th-ref img { aspect-ratio: 162 / 164; }
 .th-ref--typography img { object-position: bottom; }
 .th-ref figcaption { margin-top: 10px; line-height: 1.2; }
+.th-composition__img { position: relative; }
 .th-composition__img img { aspect-ratio: 646 / 969; }
+/* the section labels of the wireframe are live text (so they translate); they cover the drawn ones */
+.th-comp-labels {
+  position: absolute; left: 48.6%; top: 0; width: 51.4%; height: 100%;
+  margin: 0; padding: 0; list-style: none;
+  background: #ebe9e4; color: #1a1a1a;
+  font-family: 'Playfair Display', 'Times New Roman', serif; font-weight: 400;
+  container-type: inline-size;
+}
+.th-comp-labels li { position: absolute; left: 0; right: 0; top: var(--y); transform: translateY(-50%); display: flex; align-items: center; font-size: 4.6cqw; line-height: 1; white-space: nowrap; }
+.th-comp-labels li::before { content: ''; flex: none; width: 1.9cqw; height: 1.9cqw; margin-left: 2.6cqw; border-radius: 50%; background: #1a1a1a; }
+.th-comp-labels__n, .th-comp-labels__t { display: flex; align-items: center; }
+.th-comp-labels__n::before { content: ''; flex: none; width: 17cqw; height: 1px; margin: 0 2.8cqw 0 0; background: #1a1a1a; }
+.th-comp-labels__t::before { content: ''; flex: none; width: 13cqw; height: 1px; margin: 0 3.2cqw 0 3.4cqw; background: #1a1a1a; }
+.th-comp-labels__t { letter-spacing: -0.01em; }
+html[lang="ru"] .th-comp-labels__t { font-size: 86%; }
 
 .th-principles { display: grid; grid-template-columns: minmax(0, 163fr) minmax(0, 345fr); gap: 20px; }
 .th-principles dt {
@@ -161,4 +178,7 @@
 html[lang="ru"] .th-hero__title { font-size: clamp(34px, 4vw, 58px); }       /* «3-ЧАСОВОЙ ДИЗАЙН-ЧЕЛЛЕНДЖ» on one line at 1440 */
 html[lang="ru"] .th-visual__h { font-size: clamp(30px, 3.125vw, 45px); }     /* «НАПРАВЛЕНИЕ» inside the a/b column */
 html[lang="ru"] .th-principles dt { font-size: 15px; }                       /* «/ ДИНАМИЧНАЯ» keeps the slash on the word's line */
-html[lang="ru"] .th-final__text { font-size: 16.85vw; }                     /* «ГОТОВЫЙ» is wider than «WEBSITE»: same 9% bleed past the edge */
+html[lang="ru"] .th-final__text { font-size: 15.3vw; }                     /* «ГОТОВЫЙ» is wider than «WEBSITE»: same 9% bleed past the edge */
+
+html[lang="ru"] .th-principles { grid-template-columns: minmax(0, 205fr) minmax(0, 303fr); }
+html[lang="ru"] .th-principles dt { font-size: 14px; }

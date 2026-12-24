@@ -191,4 +191,4 @@
 
 /* ---------- Russian: longer headings (English sizes untouched) ---------- */
 html[lang="ru"] .wr-scale__h { max-width: none; }   /* «КОНТРАСТ / МАСШТАБОВ»: the second word needs the whole column */
-html[lang="ru"] .wr-final__h { font-size: 16.85vw; } /* «ГОТОВЫЙ» spans the viewport edge to edge without clipping the Й */
+html[lang="ru"] .wr-final__h { font-size: 15.3vw; } /* «ГОТОВЫЙ» spans the viewport edge to edge without clipping the Й */

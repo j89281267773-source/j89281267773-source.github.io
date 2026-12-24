@@ -198,4 +198,4 @@
    «ИССЛЕДОВАНИЕ» / «ИЗОБРАЖЕНИЕ» fit the single column; «ГОТОВЫЙ» is 12% wider than WEBSITE, so the
    final title is scaled to span exactly the viewport width ---- */
 html[lang="ru"] .ha-h { font-size: clamp(28px, 3.333vw, 48px); }
-html[lang="ru"] .ha-final__title { font-size: 16.85vw; }
+html[lang="ru"] .ha-final__title { font-size: 15.3vw; }

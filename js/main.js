@@ -72,24 +72,24 @@ const I18N = {
     'work.t3': 'ЭКСПЕРИМЕНТАЛЬНЫЙ ВЕБ-ДИЗАЙН',
     'work.t4': 'ВИЗУАЛЬНОЕ ИССЛЕДОВАНИЕ',
     'info.title': 'ИНФО',
-    'info.caption': 'привет, это я!',
+    'info.caption': 'привет, это&nbsp;я!',
     'info.name': 'ОЛЬГА ВАСИЛЬЕВА',
     'info.role': 'ВЕБ-ДИЗАЙНЕР',
-    'info.quote': 'мне нравится дизайн,<br>у которого есть причина<br>выглядеть именно так',
-    'info.about': 'ОБО МНЕ',
-    'info.about1': 'Я Ольга, веб-дизайнер из Дананга. В веб-дизайн пришла после трёх лет в полиграфии',
-    'info.about2': 'Не люблю украшательство ради украшательства. Предпочитаю начинать с идеи и выстраивать визуальный язык вокруг неё, чтобы у каждого проекта был свой характер, а не один стиль на всех',
-    'info.about3': 'Я много использую ИИ в работе, но «это сделал ИИ» — не идея. Для меня это инструмент для исследования и экспериментов, а концепция и финальные решения остаются за мной',
-    'info.based': 'ГДЕ Я',
+    'info.quote': 'мне&nbsp;нравится дизайн,<br>у&nbsp;которого есть причина<br>выглядеть именно так',
+    'info.about': 'ОБО&nbsp;МНЕ',
+    'info.about1': 'Я Ольга, веб-дизайнер из&nbsp;Дананга. В&nbsp;веб-дизайн пришла после трёх лет в&nbsp;полиграфии',
+    'info.about2': 'Не&nbsp;люблю украшательство ради украшательства. Предпочитаю начинать с&nbsp;идеи и&nbsp;выстраивать визуальный язык вокруг неё, чтобы у&nbsp;каждого проекта был свой характер, а&nbsp;не&nbsp;один стиль на&nbsp;всех',
+    'info.about3': 'Я много работаю с&nbsp;ИИ, но&nbsp;«это сделал ИИ»&nbsp;— не&nbsp;идея. Для&nbsp;меня это&nbsp;инструмент исследования, а&nbsp;концепция и&nbsp;решения остаются за&nbsp;мной',
+    'info.based': 'ГДЕ&nbsp;Я',
     'info.based1': 'дананг / вьетнам',
     'info.background': 'ОПЫТ',
-    'info.background1': '3 года в полиграфическом дизайне',
+    'info.background1': '3 года в&nbsp;полиграфии',
     'info.skills': 'НАВЫКИ',
     'info.s1': 'веб-дизайн',
     'info.s3': 'прототипирование',
     'info.s4': 'дизайн-системы',
     'info.s5': 'адаптивный дизайн',
-    'info.s6': 'работа с ИИ-инструментами',
+    'info.s6': 'работа с&nbsp;ИИ',
     'info.software': 'ПРОГРАММЫ',
     'info.tools': 'ИНСТРУМЕНТЫ',
     'info.tool1': 'автоматизация',
@@ -103,10 +103,10 @@ const I18N = {
     'contact.social': 'СОЦСЕТИ',
     'footer.top': 'наверх ↑',
     'footer.next': 'следующий проект →',
-    'footer.home': 'вернуться на главную →',
-    'case.back': '← к работам',
+    'footer.home': 'вернуться на&nbsp;главную →',
+    'case.back': '← к&nbsp;работам',
     'case.final': 'ГОТОВЫЙ<br>САЙТ',
-    'case.placeholder': 'здесь будет текст из макета Figma',
+    'case.placeholder': 'здесь будет текст из&nbsp;макета Figma',
   },
 };
 
@@ -175,3 +175,55 @@ if (workToggle) {
     workToggle.setAttribute('aria-expanded', String(expanded));
   });
 }
+
+/* ---------- reveal on scroll ---------- */
+(() => {
+  const targets = [...document.querySelectorAll('main img, main .site-window')]
+    .filter((el) => !el.closest('.site-window') || el.classList.contains('site-window'));
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  targets.forEach((el) => el.classList.add('reveal'));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  targets.forEach((el) => io.observe(el));
+})();
+
+/* ---------- work list: a small preview of the project follows the cursor ---------- */
+(() => {
+  const links = document.querySelectorAll('.work__link[data-preview]');
+  if (!links.length || window.matchMedia('(hover: none)').matches) return;
+  const box = document.createElement('div');
+  box.className = 'work-preview'; box.setAttribute('aria-hidden', 'true');
+  const img = document.createElement('img'); img.alt = ''; box.appendChild(img);
+  document.body.appendChild(box);
+  let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, on = false;
+  const tick = () => {
+    cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+    box.style.setProperty('--x', cx.toFixed(1) + 'px'); box.style.setProperty('--y', cy.toFixed(1) + 'px');
+    if (on || Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) raf = requestAnimationFrame(tick); else raf = 0;
+  };
+  const place = (e) => { tx = e.clientX + 28; ty = e.clientY - 60; if (!raf) raf = requestAnimationFrame(tick); };
+  links.forEach((a) => {
+    a.addEventListener('mouseenter', (e) => { img.src = a.dataset.preview; on = true; cx = e.clientX + 28; cy = e.clientY - 60; place(e); box.classList.add('is-on'); });
+    a.addEventListener('mousemove', place);
+    a.addEventListener('mouseleave', () => { on = false; box.classList.remove('is-on'); });
+  });
+})();
+
+/* ---------- soft page transitions (fallback for browsers without view transitions) ---------- */
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  window.addEventListener('pageshow', () => document.body.classList.remove('is-leaving'));
+  if ('startViewTransition' in document) return;   /* @view-transition in CSS handles it */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target === '_blank' || a.hasAttribute('download')) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin) return;
+    if (url.pathname === location.pathname && url.search === location.search) return;   /* hash links */
+    e.preventDefault();
+    document.body.classList.add('is-leaving');
+    setTimeout(() => { location.href = url.href; }, 220);
+  });
+})();
