@@ -398,3 +398,14 @@ dl, dd, figure, h1, h2, h3, h4, p { margin: 0; }
 /* Russian titles are longer: trim the work list a little so rows stay on one line */
 html[lang="ru"] .work__name { font-size: clamp(18px, 2.9vw, 42px); }
 html[lang="ru"] .contact__headline { font-size: clamp(30px, 4.1vw, 60px); }
+
+/* ---------- case pages: scrollable window onto the finished website ---------- */
+.site-window {
+  aspect-ratio: 1312 / 704;
+  overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain;
+  background: #fff;
+  scrollbar-width: thin;
+}
+.site-window img { display: block; width: 100%; height: auto; }
+.site-window:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }

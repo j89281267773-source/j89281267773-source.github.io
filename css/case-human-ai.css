@@ -145,16 +145,7 @@
   font-size: clamp(56px, 19.65vw, 283px); line-height: .714; letter-spacing: -.032em;
   color: var(--ink); white-space: nowrap;
 }
-/* 1312 x 704 window onto the website (Figma clips the 19047px site to its first screen);
-   .ha-site__value reproduces that first screen. */
-.ha-site {
-  position: relative; margin-top: 180px; aspect-ratio: 1312 / 704;
-  background: #000; color: #fff; overflow: hidden; container-type: inline-size;
-}
-.ha-site__value {
-  position: absolute; left: 41.1669cqw; top: 17.3780cqw;
-  font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 10.6667cqw; line-height: 1.5; letter-spacing: -0.2027cqw; white-space: nowrap;
-}
+.ha-site { margin-top: 180px; background: #000; }
 
 /* 08 result */
 .ha-result__h { max-width: 402px; line-height: 1.1; margin-bottom: 0; }
@@ -202,3 +193,9 @@
 .ha-final__title { font-size: 18.8vw; margin-left: -0.9vw; text-indent: 0; }
 @media (max-width: 900px) { .ha-final__title { font-size: 18.8vw; } }
 
+
+/* ---- Russian headings (js/i18n-human-ai.js) are longer: same desktop size, lower floor on phones so
+   «ИССЛЕДОВАНИЕ» / «ИЗОБРАЖЕНИЕ» fit the single column; «ГОТОВЫЙ» is 12% wider than WEBSITE, so the
+   final title is scaled to span exactly the viewport width ---- */
+html[lang="ru"] .ha-h { font-size: clamp(28px, 3.333vw, 48px); }
+html[lang="ru"] .ha-final__title { font-size: 16.85vw; }

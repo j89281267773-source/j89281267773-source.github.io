@@ -142,36 +142,7 @@
 }
 .wr-final__h span { display: block; }
 
-.wr-site { margin-top: 179px; container-type: inline-size; }
-.wr-site__frame {
-  --u: calc(100cqw / 1312); /* one design pixel of the 1312px-wide preview */
-  position: relative; overflow: hidden;
-  height: calc(704 * var(--u)); background: #fff;
-}
-.wr-site__page {
-  position: absolute; left: calc(2 * var(--u)); top: 0;
-  width: calc(1309.549 * var(--u)); height: calc(5192.497 * var(--u));
-  background: #fff; color: #000;
-  font-family: 'Montserrat', var(--text); font-weight: 500;
-}
-.wr-site__nav, .wr-site__cta {
-  position: absolute; top: calc(13.64 * var(--u));
-  font-size: calc(13.641 * var(--u)); letter-spacing: calc(-0.1364 * var(--u)); line-height: .74;
-  white-space: nowrap;
-}
-.wr-site__nav--cap { text-transform: capitalize; line-height: 1; }
-.wr-site__nav--brand { left: calc(13.64 * var(--u)); }
-.wr-site__nav--about { left: calc(175.97 * var(--u)); }
-.wr-site__nav--projects { left: calc(987.62 * var(--u)); }
-.wr-site__nav--services { left: calc(1115.51 * var(--u)); }
-.wr-site__nav--contacts { left: calc(1228.39 * var(--u)); }
-.wr-site__cta { left: calc(726.39 * var(--u)); top: calc(98.22 * var(--u)); }
-.wr-site__logo { position: absolute; left: 1.04%; top: calc(98.21 * var(--u)); width: 48.7%; height: auto; }
-.wr-site__hero {
-  position: absolute; left: calc(13.64 * var(--u)); top: calc(241.5 * var(--u));
-  width: calc(1282.266 * var(--u)); height: calc(513.993 * var(--u)); max-width: none;
-  object-fit: cover; object-position: 50% 33.8%;
-}
+.wr-site { margin-top: 179px; }
 
 /* 09 result */
 .wr-result { margin-top: 180px; grid-template-columns: 468fr 197fr 345fr 302fr; }
@@ -218,3 +189,6 @@
 .wr-final__h { font-size: 18.8vw; margin-left: -0.9vw; text-indent: 0; }
 @media (max-width: 900px) { .wr-final__h { font-size: 18.8vw; } }
 
+/* ---------- Russian: longer headings (English sizes untouched) ---------- */
+html[lang="ru"] .wr-scale__h { max-width: none; }   /* «КОНТРАСТ / МАСШТАБОВ»: the second word needs the whole column */
+html[lang="ru"] .wr-final__h { font-size: 16.85vw; } /* «ГОТОВЫЙ» spans the viewport edge to edge without clipping the Й */

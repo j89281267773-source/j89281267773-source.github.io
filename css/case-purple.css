@@ -194,7 +194,6 @@
   overflow: auto;
   background: #030007;
 }
-.pa-final__preview img { display: block; }
 
 /* ---------- 06 outro + footer ---------- */
 .pa-outro { margin-top: 90px; }
@@ -277,3 +276,7 @@
 .outro--pa { padding: 0 var(--pad); }
 .outro--pa .outro__l1 { color: #fff; }
 .outro--pa .outro__l2 { color: var(--pa-lilac); }
+
+/* ---------- Russian ---------- */
+/* ГОТОВЫЙ is 11% wider than WEBSITE in Wadik; scaled so it is cut by the right edge exactly like the English */
+html[lang="ru"] .pa-final__title { font-size: 16.85vw; }
