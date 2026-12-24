@@ -4,7 +4,7 @@
    three in-page previews of it (.ha-gp, .ha-tp, .ha-site). */
 @import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=PT+Sans&display=swap");
 
-.ha { max-width: 1440px; margin: 0 auto; padding: 100px var(--pad) 59px; overflow-x: clip; }
+.ha { max-width: 1440px; margin: 0 auto; padding: 100px var(--pad) 59px; }
 .ha-section { margin-top: 180px; }
 .ha-red { color: var(--red); }
 
@@ -196,3 +196,9 @@
   .ha-site { margin-top: 40px; }
   .ha-foot { flex-direction: column; }
 }
+
+/* ---- FINAL WEBSITE: full viewport width, corners touching the screen edges like OLGA ---- */
+.ha-final__wrap { width: 100vw; margin-left: calc(50% - 50vw); margin-right: 0; overflow: hidden; }
+.ha-final__title { font-size: 18.8vw; margin-left: -0.9vw; text-indent: 0; }
+@media (max-width: 900px) { .ha-final__title { font-size: 18.8vw; } }
+

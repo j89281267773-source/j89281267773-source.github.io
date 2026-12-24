@@ -20,8 +20,6 @@
   font-weight: 400;
   font-size: 16px;
   line-height: 1.37;
-  overflow-x: hidden;
-  overflow-x: clip;
 }
 /* the shared top bar assumes a white page; this page is black */
 .topbar { color: #fff; }
@@ -191,7 +189,7 @@
 .pa-final__title span { display: block; }
 .pa-final__accent { color: var(--pa-purple); }
 .pa-final__preview {
-  margin: 179px var(--pad) 0;
+  margin: 179px auto 0; width: calc(100% - 2 * var(--pad)); max-width: 1312px;
   aspect-ratio: 1312 / 704;
   overflow: auto;
   background: #030007;
@@ -267,3 +265,15 @@
   .pa-outro { margin-top: 48px; }
   .pa-footer { margin-top: 56px; }
 }
+
+/* ---- FINAL WEBSITE: full viewport width, corners touching the screen edges like OLGA ---- */
+.pa-final { width: 100vw; margin-left: calc(50% - 50vw); margin-right: 0; overflow: hidden; }
+.pa-final__title { font-size: 18.8vw; margin-left: -0.9vw; text-indent: 0; }
+@media (max-width: 900px) { .pa-final__title { font-size: 18.8vw; } }
+
+
+/* active language in the page's own purple instead of red */
+.topbar .lang.is-active, .menu .lang.is-active { color: #846fab; }
+.outro--pa { padding: 0 var(--pad); }
+.outro--pa .outro__l1 { color: #fff; }
+.outro--pa .outro__l2 { color: var(--pa-lilac); }

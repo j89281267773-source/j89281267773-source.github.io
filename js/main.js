@@ -48,6 +48,8 @@ const I18N = {
     'contact.whatsapp1': 'message me',
     'contact.social': 'SOCIAL',
     'footer.top': 'back to top ↑',
+    'footer.next': 'next project →',
+    'footer.home': 'back to home →',
     'case.back': '← back to work',
     'case.final': 'FINAL<br>WEBSITE',
     'case.placeholder': 'text from the Figma mockup goes here',
@@ -100,6 +102,8 @@ const I18N = {
     'contact.whatsapp1': 'написать мне',
     'contact.social': 'СОЦСЕТИ',
     'footer.top': 'наверх ↑',
+    'footer.next': 'следующий проект →',
+    'footer.home': 'вернуться на главную →',
     'case.back': '← к работам',
     'case.final': 'ГОТОВЫЙ<br>САЙТ',
     'case.placeholder': 'здесь будет текст из макета Figma',
@@ -111,11 +115,18 @@ const TITLES = {
   ru: 'Ольга Васильева — веб-дизайнер',
 };
 
+/* A case page can ship its own strings in js/i18n-<case>.js as window.I18N_CASE = { en: {...}, ru: {...} } */
+function dictFor(lang) {
+  const extra = (window.I18N_CASE && window.I18N_CASE[lang]) || {};
+  return { ...(I18N[lang] || I18N.en), ...extra };
+}
+
 function applyLang(lang) {
-  const dict = I18N[lang] || I18N.en;
+  const dict = dictFor(lang);
+  const fallback = dictFor('en');
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
-    const value = dict[key] ?? I18N.en[key];
+    const value = dict[key] ?? fallback[key];
     if (value != null) el.innerHTML = value;
   });
   document.documentElement.lang = lang;

@@ -212,3 +212,9 @@
   .wr-site { margin-top: 32px; }
   .wr-footer { margin-top: 56px; }
 }
+
+/* ---- FINAL WEBSITE: full viewport width, corners touching the screen edges like OLGA ---- */
+.wr-final { width: 100vw; margin-left: calc(50% - 50vw); margin-right: 0; overflow: hidden; }
+.wr-final__h { font-size: 18.8vw; margin-left: -0.9vw; text-indent: 0; }
+@media (max-width: 900px) { .wr-final__h { font-size: 18.8vw; } }
+

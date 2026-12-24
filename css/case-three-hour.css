@@ -151,3 +151,9 @@
   .th-principles dd { margin: 6px 0 20px; }
   .th-principles dd:last-child { margin-bottom: 0; }
 }
+
+/* ---- FINAL WEBSITE: full viewport width, corners touching the screen edges like OLGA ---- */
+.th-final { width: 100vw; margin-left: calc(50% - 50vw); margin-right: 0; overflow: hidden; }
+.th-final__text { font-size: 18.8vw; margin-left: -0.9vw; text-indent: 0; }
+@media (max-width: 900px) { .th-final__text { font-size: 18.8vw; } }
+
