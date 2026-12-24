@@ -135,7 +135,33 @@ function applyLang(lang) {
     btn.classList.toggle('is-active', btn.dataset.lang === lang);
   });
   try { localStorage.setItem('lang', lang); } catch (e) { /* private mode */ }
+  alignOutros();
 }
+
+/* ---------- closing sections: the first small line sits exactly on the baseline of the last big line.
+   Grid baseline alignment does this in Chrome but not in Safari, so the offset is measured and applied. ---------- */
+function alignOutros() {
+  const baselineOf = (el) => {
+    const probe = document.createElement('span');
+    probe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    el.prepend(probe);
+    const y = probe.getBoundingClientRect().top;
+    probe.remove();
+    return y;
+  };
+  document.querySelectorAll('.outro').forEach((outro) => {
+    const big = outro.querySelector('.outro__l2'), small = outro.querySelector('.outro__p');
+    if (!big || !small) return;
+    outro.classList.add('is-measured');
+    small.style.marginTop = '';
+    if (getComputedStyle(outro).gridTemplateColumns.split(' ').length < 2) return;   /* phones: stacked */
+    const delta = baselineOf(big) - baselineOf(small);
+    if (Math.abs(delta) > 0.5) small.style.marginTop = delta.toFixed(2) + 'px';
+  });
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignOutros);
+window.addEventListener('load', alignOutros);
+window.addEventListener('resize', () => requestAnimationFrame(alignOutros));
 
 function initialLang() {
   try {

@@ -168,17 +168,19 @@ html[lang="ru"] .th-comp-labels__t { font-size: 86%; }
   .th-principles dd:last-child { margin-bottom: 0; }
 }
 
-/* ---- FINAL WEBSITE: full viewport width, corners touching the screen edges like OLGA ---- */
+/* ---- FINAL WEBSITE as in Figma: 253px at 1440 (17.57vw), starting 20px left of the screen edge, so only the
+   corners of the first and last letters are cut. The wrapper clips sideways only: the breve of Й stays visible ---- */
 .th-final { width: 100vw; margin-left: calc(50% - 50vw); margin-right: 0; overflow: hidden; }
-.th-final__text { font-size: 18.8vw; margin-left: -0.9vw; text-indent: 0; }
-@media (max-width: 900px) { .th-final__text { font-size: 18.8vw; } }
+@supports (overflow: clip) { .th-final { overflow-x: clip; overflow-y: visible; } }
+.th-final__text { font-size: 17.57vw; line-height: .8; margin-left: -1.39vw; text-indent: 0; }
+@media (max-width: 900px) { .th-final__text { font-size: 17.57vw; } }
 
 
 /* ---------- Russian: longer headings, English sizes untouched ---------- */
 html[lang="ru"] .th-hero__title { font-size: clamp(34px, 4vw, 58px); }       /* «3-ЧАСОВОЙ ДИЗАЙН-ЧЕЛЛЕНДЖ» on one line at 1440 */
 html[lang="ru"] .th-visual__h { font-size: clamp(30px, 3.125vw, 45px); }     /* «НАПРАВЛЕНИЕ» inside the a/b column */
 html[lang="ru"] .th-principles dt { font-size: 15px; }                       /* «/ ДИНАМИЧНАЯ» keeps the slash on the word's line */
-html[lang="ru"] .th-final__text { font-size: 15.3vw; }                     /* «ГОТОВЫЙ» is wider than «WEBSITE»: same 9% bleed past the edge */
+html[lang="ru"] .th-final__text { font-size: 15.8vw; line-height: .9; }   /* «ГОТОВЫЙ» is 11% wider than WEBSITE: same corner cut; room for the breve of Й */
 
 html[lang="ru"] .th-principles { grid-template-columns: minmax(0, 205fr) minmax(0, 303fr); }
 html[lang="ru"] .th-principles dt { font-size: 14px; }

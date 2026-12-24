@@ -13,9 +13,7 @@
    Drop the files into assets/fonts/ and the site picks them up; until then Orbitron stands in. */
 @font-face {
   font-family: 'Wadik';
-  src: url('../assets/fonts/Wadik-Bold.woff2') format('woff2'),
-       url('../assets/fonts/Wadik-Bold.ttf') format('truetype'),
-       url('../assets/fonts/Wadik-Bold.otf') format('opentype');
+  src: url('../assets/fonts/Wadik-Bold.otf') format('opentype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -359,6 +357,8 @@ dl, dd, figure, h1, h2, h3, h4, p { margin: 0; }
 .outro > .outro__h > .outro__l2 { display: block; grid-column: 1; grid-row: 2; align-self: baseline; }
 /* the first small line sits on the baseline of the last big line: the paragraph starts where the heading ends */
 .outro > .outro__p { grid-column: 2; grid-row: 2; align-self: baseline; margin: 0; max-width: 345px; }
+/* Safari ignores the text baseline here, so main.js measures both baselines and sets the paragraph's margin */
+.outro.is-measured > .outro__h > .outro__l2, .outro.is-measured > .outro__p { align-self: start; }
 @media (max-width: 900px) {
   .outro { grid-template-columns: 1fr; margin-top: 96px; }
   .outro > .outro__h > .outro__l1, .outro > .outro__h > .outro__l2 { grid-column: 1; grid-row: auto; }
@@ -435,9 +435,10 @@ html[lang="ru"] .contact__headline { font-size: clamp(30px, 4.1vw, 60px); }
   overflow-y: auto; overflow-x: hidden;
   overscroll-behavior: contain;
   background: #fff;
-  box-shadow: inset 0 0 0 1px rgba(127, 127, 127, .25);   /* a hairline so a white site top still reads as a window on phones */
-  scrollbar-width: thin;
+  scrollbar-width: none;                 /* the page is shown bare, as in the mock-up: no frame, no scrollbar track */
 }
+.site-window::-webkit-scrollbar { display: none; }
 .site-window img { display: block; width: 100%; height: auto; }
-.site-window--dark { background: #000; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); scrollbar-color: rgba(255, 255, 255, .35) transparent; }
+.site-window img + img { margin-top: -1px; }   /* slices overlap by a pixel, so no seam shows between them */
+.site-window--dark { background: #000; }
 .site-window:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }

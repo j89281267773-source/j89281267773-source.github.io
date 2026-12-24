@@ -188,14 +188,16 @@
   .ha-foot { flex-direction: column; }
 }
 
-/* ---- FINAL WEBSITE: full viewport width, corners touching the screen edges like OLGA ---- */
+/* ---- FINAL WEBSITE as in Figma: 253px at 1440 (17.57vw), starting 20px left of the screen edge, so only the
+   corners of the first and last letters are cut. The wrapper clips sideways only: the breve of Й stays visible ---- */
 .ha-final__wrap { width: 100vw; margin-left: calc(50% - 50vw); margin-right: 0; overflow: hidden; }
-.ha-final__title { font-size: 18.8vw; margin-left: -0.9vw; text-indent: 0; }
-@media (max-width: 900px) { .ha-final__title { font-size: 18.8vw; } }
+@supports (overflow: clip) { .ha-final__wrap { overflow-x: clip; overflow-y: visible; } }
+.ha-final__title { font-size: 17.57vw; line-height: .8; margin-left: -1.39vw; text-indent: 0; }
+@media (max-width: 900px) { .ha-final__title { font-size: 17.57vw; } }
 
 
 /* ---- Russian headings (js/i18n-human-ai.js) are longer: same desktop size, lower floor on phones so
    «ИССЛЕДОВАНИЕ» / «ИЗОБРАЖЕНИЕ» fit the single column; «ГОТОВЫЙ» is 12% wider than WEBSITE, so the
    final title is scaled to span exactly the viewport width ---- */
 html[lang="ru"] .ha-h { font-size: clamp(28px, 3.333vw, 48px); }
-html[lang="ru"] .ha-final__title { font-size: 15.3vw; }
+html[lang="ru"] .ha-final__title { font-size: 15.8vw; line-height: .9; }   /* «ГОТОВЫЙ» is 11% wider than WEBSITE: same corner cut; room for the breve of Й */

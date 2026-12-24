@@ -184,11 +184,13 @@
   .wr-footer { margin-top: 56px; }
 }
 
-/* ---- FINAL WEBSITE: full viewport width, corners touching the screen edges like OLGA ---- */
+/* ---- FINAL WEBSITE as in Figma: 253px at 1440 (17.57vw), starting 20px left of the screen edge, so only the
+   corners of the first and last letters are cut. The wrapper clips sideways only: the breve of Й stays visible ---- */
 .wr-final { width: 100vw; margin-left: calc(50% - 50vw); margin-right: 0; overflow: hidden; }
-.wr-final__h { font-size: 18.8vw; margin-left: -0.9vw; text-indent: 0; }
-@media (max-width: 900px) { .wr-final__h { font-size: 18.8vw; } }
+@supports (overflow: clip) { .wr-final { overflow-x: clip; overflow-y: visible; } }
+.wr-final__h { font-size: 17.57vw; line-height: .8; margin-left: -1.39vw; text-indent: 0; }
+@media (max-width: 900px) { .wr-final__h { font-size: 17.57vw; } }
 
 /* ---------- Russian: longer headings (English sizes untouched) ---------- */
 html[lang="ru"] .wr-scale__h { max-width: none; }   /* «КОНТРАСТ / МАСШТАБОВ»: the second word needs the whole column */
-html[lang="ru"] .wr-final__h { font-size: 15.3vw; } /* «ГОТОВЫЙ» spans the viewport edge to edge without clipping the Й */
+html[lang="ru"] .wr-final__h { font-size: 15.8vw; line-height: .9; }   /* «ГОТОВЫЙ» is 11% wider than WEBSITE: same corner cut; room for the breve of Й */

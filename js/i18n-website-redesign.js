@@ -23,7 +23,7 @@ window.I18N_CASE = {
     'wr.ds.p1': 'Before moving on to the redesign itself, I created a simple design system to establish a consistent visual foundation for the interface',
     'wr.ds.p2': 'Montserrat was used throughout the website, supported by a restrained monochrome color palette.  This helped create a clear and consistent visual language across all pages and interface elements',
     'wr.ds.row': '<span>SIMPLE </span><span>/</span><span>VERSATILE</span><span>/</span><span>RECOGNIZABLE</span>',
-    'wr.ds.p3': 'One of the key decisions within this system was to rethink the use of visual accents. The original design relied on green to highlight certain elements across the website. Instead of introducing another accent color, I replaced it with square brackets <span class="wr-red">[ ]</span> as a recurring graphic element',
+    'wr.ds.p3': 'One of the key decisions within this system was to rethink the use of visual accents. The original design relied on green to highlight certain elements across the website. Instead of introducing another accent color, I replaced it with square brackets <span class="wr-red">[&nbsp;]</span> as a recurring graphic element',
 
     'wr.grid.h': 'FLEXIBLE GRID',
     'wr.grid.row': '<span>GRID</span><span>/</span><span>4 columns</span><span>/</span><span>Flexible layout</span>',
@@ -66,7 +66,7 @@ window.I18N_CASE = {
     'wr.ds.p1': 'Прежде чем&nbsp;переходить к&nbsp;самому редизайну, я&nbsp;собрала простую дизайн-систему, чтобы задать интерфейсу единую визуальную основу',
     'wr.ds.p2': 'На&nbsp;всём сайте используется Montserrat в&nbsp;сочетании со&nbsp;сдержанной монохромной палитрой. Это&nbsp;помогло выстроить ясный и&nbsp;единый визуальный язык на&nbsp;всех страницах и&nbsp;во&nbsp;всех элементах интерфейса',
     'wr.ds.row': '<span>ПРОСТО</span><span>/</span><span>УНИВЕРСАЛЬНО</span><span>/</span><span>УЗНАВАЕМО</span>',
-    'wr.ds.p3': 'Одно из&nbsp;ключевых решений&nbsp;— переосмыслить акценты. В&nbsp;исходном дизайне отдельные элементы выделялись зелёным. Вместо ещё&nbsp;одного цвета я заменила зелёный квадратными скобками <span class="wr-red">[ ]</span>&nbsp;— повторяющимся графическим элементом',
+    'wr.ds.p3': 'Одно из&nbsp;ключевых решений&nbsp;— переосмыслить акценты. В&nbsp;исходном дизайне отдельные элементы выделялись зелёным. Вместо ещё&nbsp;одного цвета я заменила зелёный квадратными скобками <span class="wr-red">[&nbsp;]</span>&nbsp;— повторяющимся графическим элементом',
 
     'wr.grid.h': 'ГИБКАЯ СЕТКА',
     'wr.grid.row': '<span>СЕТКА</span><span>/</span><span>4&nbsp;колонки</span><span>/</span><span>гибкий макет</span>',
