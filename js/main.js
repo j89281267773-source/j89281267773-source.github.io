@@ -225,17 +225,34 @@ if (workToggle) {
   });
 }
 
-/* ---------- case pages: the website window opens to its full height and folds back ---------- */
-document.querySelectorAll('.js-site-toggle').forEach((btn) => {
-  const win = btn.parentElement.previousElementSibling;
-  btn.addEventListener('click', () => {
-    const open = win.classList.toggle('is-open');
-    const key = open ? 'site.close' : 'site.open';
-    btn.setAttribute('data-i18n', key);
-    btn.innerHTML = dictFor(document.documentElement.lang)[key] ?? dictFor('en')[key];
-    if (!open) window.scrollTo({ top: win.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' });
+/* ---------- case pages: "show the whole site" opens the window full screen; «свернуть» or Esc folds it back ---------- */
+(() => {
+  const toggles = document.querySelectorAll('.js-site-toggle');
+  if (!toggles.length) return;
+  const close = document.createElement('button');
+  close.type = 'button'; close.className = 'site-close'; close.setAttribute('data-i18n', 'site.close');
+  document.body.appendChild(close);
+  let open = null, savedY = 0;
+  const fold = () => {
+    if (!open) return;
+    open.classList.remove('is-open'); open.scrollTop = 0; open = null;
+    document.body.classList.remove('has-site-open');
+    window.scrollTo(0, savedY);
+  };
+  toggles.forEach((btn) => {
+    const win = btn.parentElement.previousElementSibling;
+    btn.addEventListener('click', () => {
+      savedY = window.scrollY; open = win;
+      close.innerHTML = dictFor(document.documentElement.lang)['site.close'] ?? dictFor('en')['site.close'];
+      close.classList.toggle('site-close--dark', win.classList.contains('site-window--dark'));
+      win.classList.add('is-open'); win.scrollTop = 0;
+      document.body.classList.add('has-site-open');
+      win.focus({ preventScroll: true });
+    });
   });
-});
+  close.addEventListener('click', fold);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fold(); });
+})();
 
 /* ---------- reveal on scroll ---------- */
 (() => {
