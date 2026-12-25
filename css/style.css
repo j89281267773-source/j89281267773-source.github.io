@@ -119,7 +119,7 @@ dl, dd, figure, h1, h2, h3, h4, p { margin: 0; }
 }
 
 /* ---------- sections ---------- */
-.section { position: relative; padding: 80px var(--pad) 0; }
+.section { position: relative; padding: 120px var(--pad) 0; }   /* the same distance before every section title: WORK, INFO, KONTAKT */
 .section__title {
   font-family: var(--display);
   font-weight: 700;
@@ -131,15 +131,12 @@ dl, dd, figure, h1, h2, h3, h4, p { margin: 0; }
 }
 
 /* work */
-.work { min-height: clamp(420px, 38.3vw, 551px); }
 .work__link { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
 .work__name, .work__tag { transition: color .25s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
 .work__link:hover, .work__link:focus-visible { transform: translateX(10px); }
 .work__link:hover .work__tag, .work__link:focus-visible .work__tag { transform: translateX(6px); }
 .work__list {
-  position: absolute; left: 50%; top: 55.6%;
-  transform: translate(-50%, -50%);
-  width: calc(100% - 2 * var(--pad));
+  margin-top: 80px;   /* in flow, 80px under the title, as it sat in the 551px frame; the section ends with the list */
   display: flex; flex-direction: column; align-items: center; gap: 8px;
 }
 @media (min-width: 901px) { .work__name { white-space: nowrap; } }   /* a title and its tag stay on one line */
@@ -169,7 +166,6 @@ dl, dd, figure, h1, h2, h3, h4, p { margin: 0; }
 .work__link:focus-visible .work__tag { color: var(--mute); }
 
 /* info */
-.info { padding-bottom: 40px; }
 .info__grid {
   display: grid;
   grid-template-columns: minmax(0, 464fr) minmax(0, 648fr);
@@ -411,8 +407,8 @@ body.is-leaving { opacity: 0; transition: opacity .22s ease; }
   .hero__photo { top: 72px; width: 46vw; }
   .hero__meta { top: 50%; flex-direction: column; align-items: flex-start; gap: 8px; }
   .meta { gap: 12px; }
-  .work { min-height: 0; padding-bottom: 48px; }
-  .work__list { position: static; transform: none; width: auto; margin-top: 56px; gap: 24px; }
+  .section { padding-top: 80px; }
+  .work__list { margin-top: 56px; gap: 24px; }
   .work__link { flex-direction: column; gap: 6px; }
   .work__name { font-size: 22px; }
   .info__cols { grid-template-columns: 1fr; row-gap: 32px; }
@@ -427,7 +423,7 @@ body.is-leaving { opacity: 0; transition: opacity .22s ease; }
 /* Russian titles are longer: trim the work list a little so rows stay on one line */
 html[lang="ru"] .work__name { font-size: clamp(18px, 2.9vw, 42px); }
 html[lang="ru"] .info__name { font-size: clamp(28px, 3.3vw, 48px); }   /* ОЛЬГА ВАСИЛЬЕВА on one line like OLGA VASILEVA */
-html[lang="ru"] .contact__headline { font-size: clamp(30px, 4.1vw, 60px); }
+html[lang="ru"] .contact__headline { font-size: clamp(24px, 4.1vw, 60px); max-width: 860px; }   /* «ДАВАЙТЕ ОБСУДИМ!» stays on one line: two lines like the English */
 
 /* ---------- case pages: scrollable window onto the finished website ---------- */
 .site-window {
