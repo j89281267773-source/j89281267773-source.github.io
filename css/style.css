@@ -81,7 +81,13 @@ dl, dd, figure, h1, h2, h3, h4, p { margin: 0; }
   display: flex; align-items: center; gap: 23px;
   pointer-events: auto;
   color: var(--mute);
+  width: max-content;
+  padding: 8px 12px; margin: -8px -12px;   /* a backing in the page colour: text scrolling under the words is hidden, the words stay where they were */
+  background: #fff;
 }
+/* scrolling down hides the bar, the first scroll up brings it back (main.js) */
+.topbar { transition: transform .35s ease, opacity .35s ease; }
+.topbar.is-hidden { transform: translateY(-150%); opacity: 0; }
 
 /* ---------- home ---------- */
 .hero {
@@ -383,6 +389,7 @@ body.is-leaving { opacity: 0; transition: opacity .22s ease; }
 @keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
+  .topbar { transition: none; }
   body { animation: none; }
   body.is-leaving { opacity: 1; transition: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }

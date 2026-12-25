@@ -193,6 +193,21 @@ document.querySelectorAll('.js-menu-close').forEach((b) => b.addEventListener('c
 document.querySelectorAll('.js-menu-go').forEach((a) => a.addEventListener('click', closeMenu));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 
+/* ---------- top bar: hides while scrolling down, comes back on the first scroll up or near the top ---------- */
+(() => {
+  const bar = document.querySelector('.topbar');
+  if (!bar) return;
+  let last = window.scrollY, ticking = false;
+  const update = () => {
+    const y = window.scrollY;
+    if (y > last + 4 && y > 120) bar.classList.add('is-hidden');
+    else if (y < last - 4 || y <= 120) bar.classList.remove('is-hidden');
+    last = y; ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  bar.addEventListener('focusin', () => bar.classList.remove('is-hidden'));   /* keyboard users always reach it */
+})();
+
 const workToggle = document.querySelector('.js-work-toggle');
 if (workToggle) {
   workToggle.addEventListener('click', () => {
