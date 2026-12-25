@@ -449,13 +449,15 @@ html[lang="ru"] .contact__headline { font-size: clamp(24px, 4.1vw, 60px); max-wi
 /* ---------- case pages: scrollable window onto the finished website ---------- */
 .site-window {
   aspect-ratio: 1312 / 704;
-  overflow-y: auto; overflow-x: hidden;
-  overscroll-behavior: contain;
+  overflow-y: auto; overflow-x: hidden;   /* no overscroll-behavior: at the end of the site the page itself scrolls on */
   background: #fff;
-  scrollbar-width: none;                 /* the page is shown bare, as in the mock-up: no frame, no scrollbar track */
+  scrollbar-width: thin;                  /* a thin thumb without a track shows that the site scrolls, and is no frame */
+  scrollbar-color: rgba(0, 0, 0, .35) transparent;
 }
-.site-window::-webkit-scrollbar { display: none; }
 .site-window img { display: block; width: 100%; height: auto; }
 .site-window img + img { margin-top: -1px; }   /* slices overlap by a pixel, so no seam shows between them */
-.site-window--dark { background: #000; }
+.site-window--dark { background: #000; scrollbar-color: rgba(255, 255, 255, .4) transparent; }
 .site-window:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.site-window.is-open { aspect-ratio: auto; overflow: visible; }   /* "show the whole site": the window grows to the full page */
+.site-toggle { display: flex; justify-content: flex-end; margin-top: 16px; font-size: 16px; line-height: 22px; color: var(--mute); }
+.pa-final .site-toggle { width: calc(100% - 2 * var(--pad)); max-width: 1312px; margin-left: auto; margin-right: auto; }   /* under the Purple window, which is centred in a full-width section */

@@ -3,6 +3,8 @@ const I18N = {
   en: {
     'nav.menu': 'menu',
     'nav.cta': 'write to me!',
+    'site.open': 'show the whole site',
+    'site.close': 'collapse',
     'nav.work': 'WORK',
     'nav.info': 'INFO',
     'nav.contact': 'KONTAKT',
@@ -58,6 +60,8 @@ const I18N = {
   ru: {
     'nav.menu': 'меню',
     'nav.cta': 'напишите мне!',
+    'site.open': 'показать сайт целиком',
+    'site.close': 'свернуть',
     'nav.work': 'РАБОТЫ',
     'nav.info': 'ИНФО',
     'nav.contact': 'КОНТАКТ',
@@ -220,6 +224,18 @@ if (workToggle) {
     workToggle.setAttribute('aria-expanded', String(expanded));
   });
 }
+
+/* ---------- case pages: the website window opens to its full height and folds back ---------- */
+document.querySelectorAll('.js-site-toggle').forEach((btn) => {
+  const win = btn.parentElement.previousElementSibling;
+  btn.addEventListener('click', () => {
+    const open = win.classList.toggle('is-open');
+    const key = open ? 'site.close' : 'site.open';
+    btn.setAttribute('data-i18n', key);
+    btn.innerHTML = dictFor(document.documentElement.lang)[key] ?? dictFor('en')[key];
+    if (!open) window.scrollTo({ top: win.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' });
+  });
+});
 
 /* ---------- reveal on scroll ---------- */
 (() => {
