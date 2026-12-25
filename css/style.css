@@ -340,6 +340,14 @@ dl, dd, figure, h1, h2, h3, h4, p { margin: 0; }
 }
 .menu__bottom p { display: flex; gap: 23px; }
 
+/* a phone held sideways: the menu scrolls, nothing is pinned to the top or the bottom, so the unfolded list cannot run into the contacts */
+@media (max-height: 560px) {
+  .menu { overflow-y: auto; overscroll-behavior: contain; }
+  .menu__nav, .menu__bottom { position: static; }
+  .menu__nav { margin: 96px 0 0 var(--pad); }
+  .menu__bottom { margin: 48px 0 32px var(--pad); }
+}
+
 /* ---------- case pages: shared skeleton ---------- */
 .case { padding: 100px var(--pad) 96px; }
 .case__label { font-weight: 700; font-size: 10px; text-align: center; text-transform: uppercase; color: var(--ink); }
@@ -422,7 +430,7 @@ body.is-leaving { opacity: 0; transition: opacity .22s ease; }
   .contact__cols { grid-template-columns: 1fr; row-gap: 40px; margin-top: 56px; }
   .contact__headline { margin-top: 64px; }
   .footer { padding-top: 80px; }
-  .menu__nav { left: var(--pad); top: 30%; }
+  .menu__nav { left: var(--pad); right: var(--pad); top: 30%; }   /* long Russian titles wrap inside the side margins */
   .menu__close { right: var(--pad); top: 16px; width: 44px; height: 44px; }
   .case__section { grid-template-columns: 1fr; row-gap: 24px; margin-bottom: 64px; }
 }
@@ -441,6 +449,8 @@ body.is-leaving { opacity: 0; transition: opacity .22s ease; }
   .info__quote { text-align: left; margin-left: 0; }
   .contact { min-height: 0; padding-bottom: 40px; }
   .menu__link { font-size: 28px; }
+  .menu__sub { font-size: 15px; }   /* every title of the work list on one line at 375px */
+  html[lang="ru"] .menu__sub { font-size: 14px; }
   .menu__bottom { bottom: 32px; }
   .case { padding-top: 88px; }
   .case__media--grid { grid-template-columns: 1fr 1fr; }
