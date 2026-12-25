@@ -298,7 +298,7 @@ dl, dd, figure, h1, h2, h3, h4, p { margin: 0; }
 .menu.is-open .menu__close svg { animation: close-in .5s cubic-bezier(.2,.7,.2,1) backwards; }
 @keyframes close-in { from { opacity: 0; transform: rotate(-45deg) scale(.6); } to { opacity: 1; transform: rotate(45deg) scale(1); } }
 @media (prefers-reduced-motion: reduce) {
-  .menu__item, .menu__brand, .menu__bottom, .menu__close svg, .work__link, .work__name, .work__tag { transition: none; transform: none; animation: none; }
+  .menu__item, .menu__brand, .menu__bottom, .menu__close svg, .work__link, .work__name, .work__tag, .menu__sub, .menu__sub li { transition: none; transform: none; animation: none; }
   .menu__close svg { transform: rotate(45deg); }
 }
 .menu__nav {
@@ -317,16 +317,21 @@ dl, dd, figure, h1, h2, h3, h4, p { margin: 0; }
 .menu__link:hover { color: var(--red); }
 .menu__item.is-expanded .menu__link { color: var(--red); }
 .menu__sub {
-  display: none;
-  margin-top: 20px;
-  flex-direction: column; gap: 10px;
+  display: flex; flex-direction: column; gap: 10px;
+  max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; margin-top: 0;   /* folded; unfolds smoothly below */
   font-family: var(--display);
   font-weight: 700;
   font-size: 16px;
   text-transform: uppercase;
   color: var(--ink);
+  transition: max-height .45s cubic-bezier(.2,.7,.2,1), opacity .3s ease, margin-top .45s cubic-bezier(.2,.7,.2,1), visibility 0s .45s;
 }
-.menu__item.is-expanded .menu__sub { display: flex; }
+.menu__sub li { opacity: 0; transform: translateY(-8px); transition: opacity .35s ease, transform .45s cubic-bezier(.2,.7,.2,1); }
+.menu__item.is-expanded .menu__sub { max-height: 320px; opacity: 1; visibility: visible; margin-top: 20px; transition-delay: 0s; }
+.menu__item.is-expanded .menu__sub li { opacity: 1; transform: none; }
+.menu__item.is-expanded .menu__sub li:nth-child(2) { transition-delay: .05s; }
+.menu__item.is-expanded .menu__sub li:nth-child(3) { transition-delay: .1s; }
+.menu__item.is-expanded .menu__sub li:nth-child(4) { transition-delay: .15s; }
 .menu__sub a:hover { color: var(--red); }
 .menu__bottom {
   position: absolute; left: var(--pad); bottom: 81px;
