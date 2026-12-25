@@ -72,7 +72,7 @@ dl, dd, figure, h1, h2, h3, h4, p { margin: 0; }
 
 /* ---------- top bar: "menu / ru / en" ---------- */
 .topbar {
-  --page-bg: #fff; --page-bg-0: rgba(255, 255, 255, 0);   /* the Purple case sets black */
+  --page-bg: #fff;   /* the Purple case sets black */
   position: fixed; inset: 20px 0 auto 0;
   z-index: 20;
   display: flex; justify-content: space-between; align-items: center; gap: 24px;
@@ -80,10 +80,10 @@ dl, dd, figure, h1, h2, h3, h4, p { margin: 0; }
   pointer-events: none;
   transition: transform .35s ease, opacity .35s ease;
 }
-/* once the page is scrolled, a soft fade in the page colour runs across the top of the screen under the words */
+/* once the page is scrolled, a plain band in the page colour runs across the top of the screen under the words */
 .topbar::before {
-  content: ''; position: absolute; left: 0; right: 0; top: -20px; height: 120px; z-index: -1;
-  background: linear-gradient(var(--page-bg) 0%, var(--page-bg) 30%, var(--page-bg-0) 100%);
+  content: ''; position: absolute; left: 0; right: 0; top: -20px; height: 62px; z-index: -1;
+  background: var(--page-bg);
   opacity: 0; transition: opacity .35s ease;
 }
 .topbar.is-scrolled::before { opacity: 1; }
