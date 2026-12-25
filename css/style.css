@@ -13,7 +13,7 @@
    Drop the files into assets/fonts/ and the site picks them up; until then Orbitron stands in. */
 @font-face {
   font-family: 'Wadik';
-  src: url('../assets/fonts/Wadik-Bold.otf') format('opentype');
+  src: url('../assets/fonts/Wadik-Bold.otf?v=2') format('opentype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
