@@ -274,6 +274,9 @@
 @media (max-width: 900px) { .pa-final__title { font-size: 17.57vw; } }
 
 
+/* «show the whole site» under the window: the page's grey, not the white site's #666, which is too dark on black */
+.pa-page .site-toggle { color: var(--pa-grey); }
+
 /* active language in the page's own purple instead of red */
 .topbar .lang.is-active, .menu .lang.is-active { color: #846fab; }
 .outro--pa { padding: 0 var(--pad); }
