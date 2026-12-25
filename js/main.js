@@ -230,7 +230,7 @@ if (workToggle) {
     if (!open) return;
     open.classList.remove('is-open'); open.scrollTop = 0; open = null;
     document.body.classList.remove('has-site-open');
-    window.scrollTo(0, savedY);
+    window.scrollTo({ top: savedY, behavior: 'instant' });   /* the page is simply back where it was, no slide (html has scroll-behavior: smooth) */
   };
   toggles.forEach((btn) => {
     const win = btn.closest('.site-window');
