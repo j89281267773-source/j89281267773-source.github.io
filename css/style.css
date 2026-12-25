@@ -458,20 +458,27 @@ html[lang="ru"] .contact__headline { font-size: clamp(24px, 4.1vw, 60px); max-wi
 .site-window img + img { margin-top: -1px; }   /* slices overlap by a pixel, so no seam shows between them */
 .site-window--dark { background: #000; scrollbar-color: rgba(255, 255, 255, .4) transparent; }
 .site-window:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
-/* "show the whole site": the window covers the screen, scrolls on its own, and folds back with «свернуть» or Esc */
+/* a slim browser-like bar inside the window: three dots and an "expand" icon; in full screen the icon becomes a cross */
+.site-bar {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 36px; padding: 0 10px 0 14px; background: #ececec;
+}
+.site-bar__dots { display: flex; gap: 7px; }
+.site-bar__dots i { display: block; width: 9px; height: 9px; border-radius: 50%; background: #c6c6c6; }
+.site-bar__btn { display: grid; place-items: center; width: 28px; height: 28px; color: #6b6b6b; }
+.site-bar__btn:hover { color: var(--red); }
+.site-bar__btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.site-bar__close, .site-window.is-open .site-bar__expand { display: none; }
+.site-window.is-open .site-bar__close { display: block; }
+.site-window { box-shadow: inset 0 0 0 1px #ececec; }   /* the bar's grey continues as a hairline round the window */
+.site-window--dark { box-shadow: inset 0 0 0 1px #1c1c1c; }
+.site-window--dark .site-bar { background: #1c1c1c; }
+.site-window--dark .site-bar__dots i { background: #4d4d4d; }
+.site-window--dark .site-bar__btn { color: #b5b5b5; }
+/* full screen: the window covers the screen and scrolls on its own; the cross in its bar or Esc folds it back */
 .site-window.is-open {
   position: fixed; inset: 0; z-index: 60;
-  width: auto; max-width: none; margin: 0; aspect-ratio: auto;
+  width: auto; max-width: none; margin: 0; aspect-ratio: auto; box-shadow: none;
 }
 body.has-site-open { overflow: hidden; }
-.site-close {
-  position: fixed; top: 20px; right: var(--pad); z-index: 61;
-  display: none; padding: 8px 14px; border-radius: 999px;
-  background: rgba(255, 255, 255, .92); color: var(--ink); box-shadow: 0 1px 10px rgba(0, 0, 0, .14);
-  font-size: 16px; line-height: 22px;
-}
-.site-close--dark { background: rgba(0, 0, 0, .78); color: #fff; box-shadow: 0 1px 10px rgba(255, 255, 255, .12); }
-.site-close:hover { color: var(--red); }
-body.has-site-open .site-close { display: block; }
-.site-toggle { display: flex; justify-content: flex-end; margin-top: 16px; font-size: 16px; line-height: 22px; color: var(--mute); }
-.pa-final .site-toggle { width: calc(100% - 2 * var(--pad)); max-width: 1312px; margin-left: auto; margin-right: auto; }   /* under the Purple window, which is centred in a full-width section */

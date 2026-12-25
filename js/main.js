@@ -3,8 +3,6 @@ const I18N = {
   en: {
     'nav.menu': 'menu',
     'nav.cta': 'write to me!',
-    'site.open': 'show the whole site',
-    'site.close': 'collapse',
     'nav.work': 'WORK',
     'nav.info': 'INFO',
     'nav.contact': 'KONTAKT',
@@ -60,8 +58,6 @@ const I18N = {
   ru: {
     'nav.menu': 'меню',
     'nav.cta': 'напишите мне!',
-    'site.open': 'показать сайт целиком',
-    'site.close': 'свернуть',
     'nav.work': 'РАБОТЫ',
     'nav.info': 'ИНФО',
     'nav.contact': 'КОНТАКТ',
@@ -225,13 +221,10 @@ if (workToggle) {
   });
 }
 
-/* ---------- case pages: "show the whole site" opens the window full screen; «свернуть» or Esc folds it back ---------- */
+/* ---------- case pages: the icon in the window's bar opens the site full screen; the cross or Esc folds it back ---------- */
 (() => {
   const toggles = document.querySelectorAll('.js-site-toggle');
   if (!toggles.length) return;
-  const close = document.createElement('button');
-  close.type = 'button'; close.className = 'site-close'; close.setAttribute('data-i18n', 'site.close');
-  document.body.appendChild(close);
   let open = null, savedY = 0;
   const fold = () => {
     if (!open) return;
@@ -240,17 +233,15 @@ if (workToggle) {
     window.scrollTo(0, savedY);
   };
   toggles.forEach((btn) => {
-    const win = btn.parentElement.previousElementSibling;
+    const win = btn.closest('.site-window');
     btn.addEventListener('click', () => {
+      if (win.classList.contains('is-open')) { fold(); return; }
       savedY = window.scrollY; open = win;
-      close.innerHTML = dictFor(document.documentElement.lang)['site.close'] ?? dictFor('en')['site.close'];
-      close.classList.toggle('site-close--dark', win.classList.contains('site-window--dark'));
       win.classList.add('is-open'); win.scrollTop = 0;
       document.body.classList.add('has-site-open');
       win.focus({ preventScroll: true });
     });
   });
-  close.addEventListener('click', fold);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fold(); });
 })();
 
