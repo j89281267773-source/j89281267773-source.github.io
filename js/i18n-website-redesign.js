@@ -35,13 +35,13 @@ window.I18N_CASE = {
     'wr.scale.cap2': 'Smaller projects',
 
     'wr.logo.h': 'LOGO',
-    'wr.logo.p': 'I also increased the size of the logo and changed its color to black. The larger scale gives it enough visual presence, allowing it to remain prominent without relying on an additional color accent.',
+    'wr.logo.p': 'I also increased the size of the logo and changed its color to black. The larger scale gives it enough visual presence, allowing it to remain prominent without relying on an additional color accent',
     'wr.logo.tags': '<span>BEFORE</span><span>/</span><span>AFTER</span>',
 
     'wr.final.h': '<span class="wr-red">FINAL</span><span>WEBSITE</span>',
 
     'wr.outro.h': '<span class="outro__l1 wr-ink">SAME IDENTITY<br>CLEARER</span><span class="outro__l2 wr-red">EXPERIENCE</span>',
-    'wr.outro.p': 'Overall, the redesign focuses on creating a clearer visual hierarchy, reducing unnecessary visual noise, and building a more consistent and contemporary interface while staying true to the website’s minimalist foundation.',
+    'wr.outro.p': 'Overall, the redesign focuses on creating a clearer visual hierarchy, reducing unnecessary visual noise, and building a more consistent and contemporary interface while staying true to the website’s minimalist foundation',
   },
   ru: {
     'wr.hero.label': 'UX/UI КЕЙС',
@@ -78,12 +78,12 @@ window.I18N_CASE = {
     'wr.scale.cap2': 'Небольшие проекты',
 
     'wr.logo.h': 'ЛОГОТИП',
-    'wr.logo.p': 'Я&nbsp;также увеличила логотип и&nbsp;сделала его&nbsp;чёрным. Крупный размер даёт ему достаточно визуального веса, чтобы оставаться заметным без&nbsp;дополнительного цветового акцента.',
+    'wr.logo.p': 'Я&nbsp;также увеличила логотип и&nbsp;сделала его&nbsp;чёрным. Крупный размер даёт ему достаточно визуального веса, чтобы оставаться заметным без&nbsp;дополнительного цветового акцента',
     'wr.logo.tags': '<span>ДО</span><span>/</span><span>ПОСЛЕ</span>',
 
     'wr.final.h': '<span class="wr-red">ГОТОВЫЙ</span><span>САЙТ</span>',
 
     'wr.outro.h': '<span class="outro__l1 wr-ink">ТА&nbsp;ЖЕ АЙДЕНТИКА<br>БОЛЬШЕ</span><span class="outro__l2 wr-red">ЯСНОСТИ</span>',
-    'wr.outro.p': 'Редизайн делает иерархию яснее, убирает лишний шум и&nbsp;выстраивает более цельный и&nbsp;современный интерфейс, не&nbsp;теряя минималистичной основы сайта.',
+    'wr.outro.p': 'Редизайн делает иерархию яснее, убирает лишний шум и&nbsp;выстраивает более цельный и&nbsp;современный интерфейс, не&nbsp;теряя минималистичной основы сайта',
   },
 };

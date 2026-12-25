@@ -355,9 +355,9 @@ dl, dd, figure, h1, h2, h3, h4, p { margin: 0; }
 .outro > .outro__h { display: contents; }
 .outro > .outro__h > .outro__l1 { display: block; grid-column: 1; grid-row: 1; }
 .outro > .outro__h > .outro__l2 { display: block; grid-column: 1; grid-row: 2; align-self: baseline; }
-/* the first small line sits on the baseline of the last big line: the paragraph starts where the heading ends */
+/* the paragraph starts where the heading ends: its top sits on the baseline of the last big line (set by main.js) */
 .outro > .outro__p { grid-column: 2; grid-row: 2; align-self: baseline; margin: 0; max-width: 345px; }
-/* Safari ignores the text baseline here, so main.js measures both baselines and sets the paragraph's margin */
+/* main.js measures the heading baseline and the paragraph top and sets the paragraph's margin */
 .outro.is-measured > .outro__h > .outro__l2, .outro.is-measured > .outro__p { align-self: start; }
 @media (max-width: 900px) {
   .outro { grid-template-columns: 1fr; margin-top: 96px; }

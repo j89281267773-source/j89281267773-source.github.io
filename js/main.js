@@ -138,8 +138,8 @@ function applyLang(lang) {
   alignOutros();
 }
 
-/* ---------- closing sections: the first small line sits exactly on the baseline of the last big line.
-   Grid baseline alignment does this in Chrome but not in Safari, so the offset is measured and applied. ---------- */
+/* ---------- closing sections: the small text starts where the big text ends, i.e. the top of the paragraph
+   sits on the baseline of the last big line. Measured in JS because it is a baseline-to-box relation. ---------- */
 function alignOutros() {
   const baselineOf = (el) => {
     const probe = document.createElement('span');
@@ -155,7 +155,7 @@ function alignOutros() {
     outro.classList.add('is-measured');
     small.style.marginTop = '';
     if (getComputedStyle(outro).gridTemplateColumns.split(' ').length < 2) return;   /* phones: stacked */
-    const delta = baselineOf(big) - baselineOf(small);
+    const delta = baselineOf(big) - small.getBoundingClientRect().top;
     if (Math.abs(delta) > 0.5) small.style.marginTop = delta.toFixed(2) + 'px';
   });
 }
