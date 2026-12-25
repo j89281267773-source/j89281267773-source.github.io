@@ -426,7 +426,7 @@ body.is-leaving { opacity: 0; transition: opacity .22s ease; }
   /* the fixed "menu / ru / en" bar sits on the same line as centred section titles on phones */
   .hero__photo { top: 72px; width: 46vw; }
   .hero__meta { top: 50%; flex-direction: column; align-items: flex-start; gap: 8px; }
-  .meta { gap: 12px; }
+  .meta { gap: 12px; font-size: min(16px, 4vw); }   /* «веб-дизайнер / личное портфолио / 2026» keeps its side margins on narrow phones */
   .section { padding-top: 80px; }
   .work__list { margin-top: 56px; gap: 24px; }
   .work__link { flex-direction: column; gap: 6px; }
