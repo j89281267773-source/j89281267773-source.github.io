@@ -2,6 +2,7 @@
 const I18N = {
   en: {
     'nav.menu': 'menu',
+    'nav.cta': 'write to me!',
     'nav.work': 'WORK',
     'nav.info': 'INFO',
     'nav.contact': 'KONTAKT',
@@ -56,6 +57,7 @@ const I18N = {
   },
   ru: {
     'nav.menu': 'меню',
+    'nav.cta': 'напишите мне!',
     'nav.work': 'РАБОТЫ',
     'nav.info': 'ИНФО',
     'nav.contact': 'КОНТАКТ',
@@ -200,12 +202,14 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(
   let last = window.scrollY, ticking = false;
   const update = () => {
     const y = window.scrollY;
+    bar.classList.toggle('is-scrolled', y > 120);   /* the fade and "write to me" exist only off the first screen */
     if (y > last + 4 && y > 120) bar.classList.add('is-hidden');
     else if (y < last - 4 || y <= 120) bar.classList.remove('is-hidden');
     last = y; ticking = false;
   };
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   bar.addEventListener('focusin', () => bar.classList.remove('is-hidden'));   /* keyboard users always reach it */
+  update();
 })();
 
 const workToggle = document.querySelector('.js-work-toggle');

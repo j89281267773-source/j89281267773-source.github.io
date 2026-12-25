@@ -72,21 +72,34 @@ dl, dd, figure, h1, h2, h3, h4, p { margin: 0; }
 
 /* ---------- top bar: "menu / ru / en" ---------- */
 .topbar {
+  --page-bg: #fff; --page-bg-0: rgba(255, 255, 255, 0);   /* the Purple case sets black */
   position: fixed; inset: 20px 0 auto 0;
   z-index: 20;
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
   padding: 0 var(--pad);
   pointer-events: none;
+  transition: transform .35s ease, opacity .35s ease;
 }
+/* once the page is scrolled, a soft fade in the page colour runs across the top of the screen under the words */
+.topbar::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -20px; height: 120px; z-index: -1;
+  background: linear-gradient(var(--page-bg) 0%, var(--page-bg) 30%, var(--page-bg-0) 100%);
+  opacity: 0; transition: opacity .35s ease;
+}
+.topbar.is-scrolled::before { opacity: 1; }
 .topbar__left {
   display: flex; align-items: center; gap: 23px;
   pointer-events: auto;
   color: var(--mute);
-  width: max-content;
-  padding: 8px 12px; margin: -8px -12px;   /* a backing in the page colour: text scrolling under the words is hidden, the words stay where they were */
-  background: #fff;
 }
+/* "write to me" on the right: not on the first screen, appears once the page is scrolled */
+.topbar__cta {
+  color: var(--mute); text-decoration: none; white-space: nowrap;
+  opacity: 0; transform: translateY(-6px); pointer-events: none;
+  transition: opacity .35s ease, transform .35s ease, color .25s ease;
+}
+.topbar.is-scrolled .topbar__cta, .topbar__cta:focus-visible { opacity: 1; transform: none; pointer-events: auto; }
 /* scrolling down hides the bar, the first scroll up brings it back (main.js) */
-.topbar { transition: transform .35s ease, opacity .35s ease; }
 .topbar.is-hidden { transform: translateY(-150%); opacity: 0; }
 
 /* ---------- home ---------- */
@@ -389,7 +402,7 @@ body.is-leaving { opacity: 0; transition: opacity .22s ease; }
 @keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .topbar { transition: none; }
+  .topbar, .topbar::before, .topbar__cta { transition: none; }
   body { animation: none; }
   body.is-leaving { opacity: 1; transition: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }

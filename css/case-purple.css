@@ -22,8 +22,7 @@
   line-height: 1.37;
 }
 /* the shared top bar assumes a white page; this page is black */
-.topbar { color: #fff; }
-.topbar__left { background: #000; }
+.topbar { color: #fff; --page-bg: #000; --page-bg-0: rgba(0, 0, 0, 0); }
 
 .pa-wrap { max-width: 1440px; margin: 0 auto; }
 .pa-page p { text-wrap: pretty; }
