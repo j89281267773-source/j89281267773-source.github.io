@@ -12,13 +12,13 @@ window.I18N_CASE = {
     'wr.context.h': '<span class="wr-red">ROSTOV-ON-DON</span><br><span class="wr-ink">IS MY HOMETOWN</span>',
     'wr.context.p1': 'Rostov-on-Don is my hometown, so I wanted to create a project that would reflect my personal connection to the city',
     'wr.context.p2': 'I chose to redesign the website of a local architectural bureau whose work has played a significant role in shaping the city’s visual identity and has brought many distinctive architectural and design solutions to its urban landscape',
-    'wr.context.tags': 'CITY<br>/<br>ARCHITECTURE<br>/<br>PEOPLE',
+    'wr.context.tags': 'CITY <br>/ <br>ARCHITECTURE <br>/ <br>PEOPLE',
 
     'wr.goal.tags': '/ BEFORE <br>REDESIGN',
     'wr.goal.h': 'A MORE<br>FOCUSED<br>EXPERIENCE',
     'wr.goal.p': 'My goal was to modernize the website, bring more attention to key elements that had previously been overlooked, and simplify the homepage by removing secondary information that wasn’t essential to the customer journey',
 
-    'wr.ds.tags': 'CLEAN<br>/<br>MODERN<br>/<br>TIMELESS',
+    'wr.ds.tags': 'CLEAN <br>/ <br>MODERN <br>/ <br>TIMELESS',
     'wr.ds.h': 'DESIGN SYSTEM',
     'wr.ds.p1': 'Before moving on to the redesign itself, I created a simple design system to establish a consistent visual foundation for the interface',
     'wr.ds.p2': 'Montserrat was used throughout the website, supported by a restrained monochrome color palette.  This helped create a clear and consistent visual language across all pages and interface elements',
@@ -55,13 +55,13 @@ window.I18N_CASE = {
     'wr.context.h': '<span class="wr-red">РОСТОВ-НА-ДОНУ&nbsp;—</span><br><span class="wr-ink">РОДНОЙ ГОРОД</span>',
     'wr.context.p1': 'Я&nbsp;из&nbsp;Ростова-на-Дону, поэтому хотела сделать проект, в&nbsp;котором отразится моя личная связь с&nbsp;городом',
     'wr.context.p2': 'Для&nbsp;редизайна я&nbsp;выбрала сайт местного архитектурного бюро: его&nbsp;работы во&nbsp;многом сформировали визуальный облик города и&nbsp;принесли в&nbsp;городскую среду немало самобытных архитектурных и&nbsp;дизайнерских решений',
-    'wr.context.tags': 'ГОРОД<br>/<br>АРХИТЕКТУРА<br>/<br>ЛЮДИ',
+    'wr.context.tags': 'ГОРОД <br>/ <br>АРХИТЕКТУРА <br>/ <br>ЛЮДИ',
 
     'wr.goal.tags': '/ ДО&nbsp;РЕДИЗАЙНА',
     'wr.goal.h': 'БОЛЬШЕ<br>ВНИМАНИЯ<br>ГЛАВНОМУ',
     'wr.goal.p': 'Моя задача&nbsp;— осовременить сайт, привлечь внимание к&nbsp;ключевым элементам, которые раньше терялись, и&nbsp;упростить главную страницу, убрав второстепенную информацию, которая не&nbsp;была важна для&nbsp;пути клиента',
 
-    'wr.ds.tags': 'ЛАКОНИЧНО<br>/<br>СОВРЕМЕННО<br>/<br>ВНЕ&nbsp;ВРЕМЕНИ',
+    'wr.ds.tags': 'ЛАКОНИЧНО <br>/ <br>СОВРЕМЕННО <br>/ <br>ВНЕ&nbsp;ВРЕМЕНИ',
     'wr.ds.h': 'ДИЗАЙН-СИСТЕМА',
     'wr.ds.p1': 'Прежде чем&nbsp;переходить к&nbsp;самому редизайну, я&nbsp;собрала простую дизайн-систему, чтобы задать интерфейсу единую визуальную основу',
     'wr.ds.p2': 'На&nbsp;всём сайте используется Montserrat в&nbsp;сочетании со&nbsp;сдержанной монохромной палитрой. Это&nbsp;помогло выстроить ясный и&nbsp;единый визуальный язык на&nbsp;всех страницах и&nbsp;во&nbsp;всех элементах интерфейса',

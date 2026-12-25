@@ -19,7 +19,7 @@ window.I18N_CASE = {
 
     'th.challenge.h': 'THE<br><span class="th-red">CHALLENGE</span>',
     'th.challenge.p': 'The main challenge was to develop a complete website concept within just three hours. In that time, I had to define the core idea, establish the visual direction, structure the content, and create the final interface',
-    'th.challenge.note': '3 HOURS<br>/<br>ONE COMPLETE<br>/<br>CONCEPT',
+    'th.challenge.note': '3 HOURS <br>/ <br>ONE COMPLETE <br>/ <br>CONCEPT',
 
     'th.concept.h': 'THE<br>CONCEPT',
     'th.concept.p1': 'Almanac began with a simple question: <span class="th-red">what happens to a person’s experience when they are gone?</span>',
@@ -68,7 +68,7 @@ window.I18N_CASE = {
 
     'th.challenge.h': 'СУТЬ<br><span class="th-red">ЗАДАЧИ</span>',
     'th.challenge.p': 'Главная сложность&nbsp;— собрать законченную концепцию сайта за&nbsp;три часа. За&nbsp;это&nbsp;время нужно было найти ключевую идею, задать визуальное направление, выстроить контент и&nbsp;собрать финальный интерфейс',
-    'th.challenge.note': '3&nbsp;ЧАСА<br>/<br>ОДНА ЦЕЛЬНАЯ<br>/<br>КОНЦЕПЦИЯ',
+    'th.challenge.note': '3&nbsp;ЧАСА <br>/ <br>ОДНА ЦЕЛЬНАЯ <br>/ <br>КОНЦЕПЦИЯ',
 
     'th.concept.h': 'ИДЕЯ<br>ПРОЕКТА',
     'th.concept.p1': 'Альманах начался с&nbsp;простого вопроса: <span class="th-red">что&nbsp;происходит с&nbsp;опытом человека, когда его&nbsp;больше нет?</span>',
@@ -91,7 +91,7 @@ window.I18N_CASE = {
     'th.principles.d1': 'Разные масштабы задают иерархию и&nbsp;ритм страницы',
     'th.principles.t2': '/&nbsp;ДИНАМИЧНАЯ АСИММЕТРИЯ',
     'th.principles.d2': 'Смена положения и&nbsp;выравнивания элементов оживляет композицию',
-    'th.principles.t3': '/&nbsp;БАЛАНС<br>КОНТЕНТА',
+    'th.principles.t3': '/&nbsp;БАЛАНС <br>КОНТЕНТА',
     'th.principles.d3': 'Текст, изображения и&nbsp;воздух уравновешивают друг друга, и&nbsp;страница читается легко',
 
     'th.outro.l1': 'ТРИ ЧАСА<br><span class="th-red">ОДНА</span> ЦЕЛЬНАЯ',

@@ -155,10 +155,14 @@
   .ha-section, .ha-site, .ha-foot { margin-top: 64px; }
   .ha-hero__meta { flex-direction: column; gap: 4px; }
   .ha-h { margin-bottom: 20px; }
-  .ha-auth__bar { height: 40px; }
+  .ha-auth__bar { display: none; }   /* the black bar belongs to the desktop grid */
   .ha-mood { gap: 10px; }
   .ha-site { margin-top: 40px; }
-  .ha-foot { flex-direction: column; }
+  .ha-hero__title { font-size: 7vw; }   /* two lines in both languages: HUMAN × AI: / COMPOSITION 3.44 */
+  .ha-mood__cat { aspect-ratio: 5 / 2; }   /* the four category plates stay small */
+  .ha-side br { display: none; }   /* control / chance / structure on one line */
+  .outro--ha .ha-h { font-size: min(32px, 8.2vw); }   /* FROM PROCESS on one line: two lines, like the Russian */
+  html[lang="ru"] .ha-type .ha-h { font-size: min(28px, 7.2vw); }   /* ТЕКСТ КАК ОБРАЗ on one line, like TYPE AS IMAGE */
 }
 
 /* ---- FINAL WEBSITE as in Figma: 253px at 1440 (17.57vw), starting 20px left of the screen edge, so only the

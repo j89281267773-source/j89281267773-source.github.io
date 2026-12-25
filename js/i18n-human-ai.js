@@ -30,7 +30,7 @@ window.I18N_CASE = {
     'ha.grid.p1': 'I created a custom grid specifically for this project. With a large amount of text and highly experimental compositions, I needed a structure that could hold everything together without making every section feel predictable',
     'ha.grid.p2': 'The grid also became a way to reflect the main idea of the research. At first glance, the compositions may appear chaotic, as if control is gradually slipping away from the designer. But underneath this visual disorder, every element still follows a defined structure',
     'ha.grid.p3': 'The result can change, shift, and feel unpredictable — while the system behind it remains intentional',
-    'ha.grid.side': 'CONTROL<br>/<br>CHANCE<br>/<br>STRUCTURE',
+    'ha.grid.side': 'CONTROL <br>/ <br>CHANCE <br>/ <br>STRUCTURE',
 
     'ha.type.h': 'TYPE AS IMAGE',
     'ha.type.p1': 'Typography became one of the main visual tools in this project. I didn’t want the text to exist only as information placed inside a layout. In many sections, it becomes part of the composition itself',
@@ -71,7 +71,7 @@ window.I18N_CASE = {
     'ha.grid.p1': 'Я разработала для&nbsp;проекта собственную сетку. При&nbsp;большом объёме текста и&nbsp;экспериментальных композициях нужна была структура, которая удержит всё&nbsp;вместе, не&nbsp;делая каждый раздел предсказуемым',
     'ha.grid.p2': 'Сетка стала и&nbsp;способом выразить главную идею. На&nbsp;первый взгляд композиции кажутся хаотичными, будто контроль ускользает от&nbsp;дизайнера. Но&nbsp;за&nbsp;этим беспорядком каждый элемент подчиняется заданной структуре',
     'ha.grid.p3': 'Результат может меняться, смещаться и&nbsp;казаться непредсказуемым&nbsp;— но&nbsp;система за&nbsp;ним остаётся продуманной',
-    'ha.grid.side': 'КОНТРОЛЬ<br>/<br>СЛУЧАЙНОСТЬ<br>/<br>СТРУКТУРА',
+    'ha.grid.side': 'КОНТРОЛЬ <br>/ <br>СЛУЧАЙНОСТЬ <br>/ <br>СТРУКТУРА',
 
     'ha.type.h': 'ТЕКСТ КАК&nbsp;ОБРАЗ',
     'ha.type.p1': 'Типографика стала одним из&nbsp;главных инструментов проекта. Я не&nbsp;хотела, чтобы текст был только информацией внутри макета. Во&nbsp;многих разделах он&nbsp;сам становится частью композиции',

@@ -157,6 +157,7 @@ html[lang="ru"] .th-comp-labels__t { font-size: 86%; }
   .th-challenge__img { margin-top: 8px; }
   .th-refs .th-figure { margin-top: 0; }
   .th-refs { max-width: 710px; }
+  .th-challenge__note, .th-invisible__h { text-align: left; }   /* single column: nothing on the right to align to */
 }
 
 @media (max-width: 600px) {
@@ -166,6 +167,8 @@ html[lang="ru"] .th-comp-labels__t { font-size: 86%; }
   .th-principles { display: block; }
   .th-principles dd { margin: 6px 0 20px; }
   .th-principles dd:last-child { margin-bottom: 0; }
+  .th-hero__meta { flex-direction: column; gap: 4px; }   /* industry / role / year one under another, as on the Human × AI page */
+  .th-challenge__note br, .th-principles dt br { display: none; }   /* «3 hours / one complete / concept» and «/ баланс контента» on one line */
 }
 
 /* ---- FINAL WEBSITE as in Figma: 253px at 1440 (17.57vw), starting 20px left of the screen edge, so only the

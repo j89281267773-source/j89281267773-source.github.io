@@ -228,7 +228,7 @@
   .pa-idea { margin-top: 96px; }
   .pa-idea__text { margin-top: 0; }
   .pa-idea__text .pa-h2, .pa-idea__text p, .pa-between__head .pa-h2, .pa-between__head p { max-width: none; }
-  .pa-idea__caption { margin-top: 12px; }
+  .pa-idea__caption { margin-top: 12px; text-align: left; }
   .pa-h2 + p { margin-top: 24px; }
   .pa-between { margin-top: 120px; }
   .pa-between__head { grid-template-columns: 1fr; row-gap: 24px; }
@@ -254,7 +254,8 @@
 
 @media (max-width: 600px) {
   .pa-page { padding: 80px 0 40px; }
-  .pa-meta { gap: 6px 24px; }
+  .pa-meta { flex-direction: column; gap: 4px; }   /* industry / role / year one under another, as on the Human × AI page */
+  .pa-idea__caption br { display: none; }   /* «purple / perception / transition» on one line */
   .pa-idea { margin-top: 72px; }
   .pa-between, .pa-visual, .pa-final { margin-top: 80px; }
   .pa-chapters, .pa-visual__row { gap: 12px; }

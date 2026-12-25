@@ -177,7 +177,10 @@
 @media (max-width: 600px) {
   .wr-case { padding-bottom: 40px; }
   .wr-section { margin-top: 56px; }
-  .wr-hero__meta { gap: 6px 24px; }
+  .wr-hero__meta { flex-direction: column; gap: 4px; }   /* industry / role / year one under another, as on the Human × AI page */
+  .wr-context__tags br, .wr-ds__tags br, .wr-goal__tags br { display: none; }   /* the small red labels read as one line: city / architecture / people */
+  .wr-logo__tags { flex-direction: row; gap: 8px; }
+  .wr-logo__before { width: 40%; }   /* the old logo stays readable */
   .wr-final { margin-top: 72px; }
   .wr-final__h { font-size: 16.5vw; }
   .wr-site { margin-top: 32px; }

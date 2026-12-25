@@ -432,6 +432,7 @@ body.is-leaving { opacity: 0; transition: opacity .22s ease; }
   .work__link { flex-direction: column; gap: 6px; }
   .work__name { font-size: 22px; }
   .info__cols { grid-template-columns: 1fr; row-gap: 32px; }
+  .info__name { max-width: 260px; }   /* the name takes two lines in both languages on phones */
   .info__quote { text-align: left; margin-left: 0; }
   .contact { min-height: 0; padding-bottom: 40px; }
   .menu__link { font-size: 28px; }
