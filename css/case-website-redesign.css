@@ -175,16 +175,27 @@
   .wr-footer { margin-top: 72px; }
 }
 @media (max-width: 600px) {
-  .wr-case { padding-bottom: 40px; }
-  .wr-section { margin-top: 56px; }
-  .wr-hero__meta { flex-direction: column; gap: 4px; }   /* industry / role / year one under another, as on the Human × AI page */
+  .wr-case { padding: 88px var(--pad) 40px; }
+  .wr-p { text-wrap: pretty; }   /* a narrow column: even lines would leave the right side empty */
+  .wr-hero__meta { flex-direction: column; gap: 4px; }   /* industry / role / year one under another */
+  .wr-section { margin-top: 80px; row-gap: 0; }
+  .wr-section > * + * { margin-top: 28px; }   /* a text block and an image block are 28px apart… */
+  .wr-context__body, .wr-goal__text, .wr-ds__copy, .wr-grid__specs, .wr-scale__text, .wr-logo__text { margin-top: 20px; }   /* …a heading and its text 20px */
+  .wr-context__body, .wr-ds__copy, .wr-grid__specs { gap: 20px; }
+  .wr-ds__copy .wr-tag--row { margin: 0; }
+  .wr-goal__right, .wr-grid__right { margin-top: 0; }   /* the heading comes first on phones, though it follows the image in the markup */
+  .wr-goal__tags, .wr-grid__media { margin-top: 28px; }
   .wr-context__tags br, .wr-ds__tags br, .wr-goal__tags br { display: none; }   /* the small red labels read as one line: city / architecture / people */
+  .wr-context__tags, .wr-goal__media, .wr-logo__cmp { margin-top: 10px; }   /* a label sits 10px from its image */
+  .wr-ds__head { gap: 10px; }
+  .wr-scale__small { margin-top: 16px; }
+  .wr-scale figcaption { margin-top: 10px; }
   .wr-logo__tags { flex-direction: row; gap: 8px; }
   .wr-logo__before { width: 40%; }   /* the old logo stays readable */
-  .wr-final { margin-top: 72px; }
-  .wr-final__h { font-size: 16.5vw; }
+  .wr-logo__cmp { gap: 16px; }
+  .wr-final { margin-top: 80px; }
   .wr-site { margin-top: 32px; }
-  .wr-footer { margin-top: 56px; }
+  .wr-footer { margin-top: 64px; }
 }
 
 /* ---- FINAL WEBSITE as in Figma: 253px at 1440 (17.57vw), starting 20px left of the screen edge, so only the

@@ -151,16 +151,24 @@
 }
 
 @media (max-width: 600px) {
-  .ha { padding-top: 88px; padding-bottom: 40px; }
-  .ha-section, .ha-site, .ha-foot { margin-top: 64px; }
+  .ha { padding: 88px var(--pad) 40px; }
+  .ha-p { text-wrap: pretty; }   /* a narrow column: even lines would leave the right side empty */
   .ha-hero__meta { flex-direction: column; gap: 4px; }
-  .ha-h { margin-bottom: 20px; }
-  .ha-auth__bar { display: none; }   /* the black bar belongs to the desktop grid */
-  .ha-mood { gap: 10px; }
-  .ha-site { margin-top: 40px; }
   .ha-hero__title { font-size: 7vw; }   /* two lines in both languages: HUMAN × AI: / COMPOSITION 3.44 */
+  .ha-section { margin-top: 80px; }
+  .ha-h { margin-bottom: 20px; }
+  .ha-auth { row-gap: 20px; }
+  .ha-auth__bar { display: none; }   /* the black bar belongs to the desktop grid */
+  .ha-auth__img { margin: 8px 0; }   /* 28px to the picture on either side */
+  .ha-mood { gap: 12px; margin-top: 28px; }
   .ha-mood__cat { aspect-ratio: 5 / 2; }   /* the four category plates stay small */
+  .ha-vr__synthesis { margin-top: 28px; }
+  .ha-gp { margin-top: 28px; }
+  .ha-side { margin-top: 10px; }
   .ha-side br { display: none; }   /* control / chance / structure on one line */
+  .ha-tp { margin-top: 28px; }
+  .ha-site { margin-top: 32px; }
+  .ha-foot { margin-top: 64px; }
   .outro--ha .ha-h { font-size: min(32px, 8.2vw); }   /* FROM PROCESS on one line: two lines, like the Russian */
   html[lang="ru"] .ha-type .ha-h { font-size: min(28px, 7.2vw); }   /* ТЕКСТ КАК ОБРАЗ on one line, like TYPE AS IMAGE */
 }

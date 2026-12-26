@@ -435,27 +435,6 @@ body.is-leaving { opacity: 0; transition: opacity .22s ease; }
   .case__section { grid-template-columns: 1fr; row-gap: 24px; margin-bottom: 64px; }
 }
 
-@media (max-width: 600px) {
-  /* the fixed "menu / ru / en" bar sits on the same line as centred section titles on phones */
-  .hero__photo { top: 72px; width: 46vw; }
-  .hero__meta { top: 50%; flex-direction: column; align-items: flex-start; gap: 8px; }
-  .meta { gap: 12px; font-size: min(16px, 4vw); }   /* «веб-дизайнер / личное портфолио / 2026» keeps its side margins on narrow phones */
-  .section { padding-top: 80px; }
-  .work__list { margin-top: 56px; gap: 24px; }
-  .work__link { flex-direction: column; gap: 6px; }
-  .work__name { font-size: 22px; }
-  .info__cols { grid-template-columns: 1fr; row-gap: 32px; }
-  .info__name { max-width: 260px; }   /* the name takes two lines in both languages on phones */
-  .info__quote { text-align: left; margin-left: 0; }
-  .contact { min-height: 0; padding-bottom: 40px; }
-  .menu__link { font-size: 28px; }
-  .menu__sub { font-size: 15px; }   /* every title of the work list on one line at 375px */
-  html[lang="ru"] .menu__sub { font-size: 14px; }
-  .menu__bottom { bottom: 32px; }
-  .case { padding-top: 88px; }
-  .case__media--grid { grid-template-columns: 1fr 1fr; }
-}
-
 /* Russian titles are longer: trim the work list a little so rows stay on one line */
 html[lang="ru"] .work__name { font-size: clamp(18px, 2.9vw, 42px); }
 html[lang="ru"] .info__name { font-size: clamp(28px, 3.3vw, 48px); }   /* ОЛЬГА ВАСИЛЬЕВА on one line like OLGA VASILEVA */
@@ -484,7 +463,6 @@ html[lang="ru"] .contact__headline { font-size: clamp(24px, 4.1vw, 60px); max-wi
 .site-bar__btn { display: grid; place-items: center; width: 28px; height: 28px; color: #6b6b6b; }
 .site-bar__btn:hover { color: var(--red); }
 .site-bar__btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
-@media (max-width: 600px) { .site-bar__btn { width: 44px; height: 36px; } }   /* a finger-sized target for the expand / close icon */
 .site-bar__close, .site-window.is-open .site-bar__expand { display: none; }
 .site-window.is-open .site-bar__close { display: block; }
 .site-window { box-shadow: inset 0 0 0 1px #ececec; }   /* the bar's grey continues as a hairline round the window */
@@ -500,3 +478,44 @@ html[lang="ru"] .contact__headline { font-size: clamp(24px, 4.1vw, 60px); max-wi
   opacity: 1; transform: none;    /* even if the window has not been revealed yet */
 }
 body.has-site-open { overflow: hidden; }
+
+/* ---------- phones: one rhythm for the whole site ----------
+   88px from the top of a page, 80px between sections, 40px from a section title to its content,
+   20px from a heading to its text and between paragraphs, 28px from text to an image, 10px from an image to its caption,
+   12px between tiles in a grid, 64px before the footer, 40px at the bottom */
+@media (max-width: 600px) {
+  /* home: the photo takes most of the width under the bar, the meta line floats between it and the name at the bottom */
+  .hero { display: flex; flex-direction: column; padding: 72px var(--pad) 27vw; }   /* the bottom padding is the room for OLGA */
+  .hero__photo { position: static; width: 70%; margin-left: auto; }
+  .hero__meta { position: static; margin-top: auto; padding: 32px 0 20px; flex-direction: column; align-items: flex-start; gap: 8px; }   /* the meta line and the name make one group at the bottom */
+  .meta { gap: 12px; font-size: min(16px, 4vw); }   /* «веб-дизайнер / личное портфолио / 2026» keeps its side margins on narrow phones */
+  .section { padding-top: 80px; }
+  .work__list { margin-top: 40px; gap: 28px; }
+  .work__link { flex-direction: column; gap: 8px; }
+  .work__name { font-size: 22px; }   /* PURPLE AESTHETICS still on one line */
+  html[lang="ru"] .work__name { font-size: 20px; }
+  .info__grid { margin-top: 40px; row-gap: 32px; }
+  .info__photo figcaption { margin-top: 10px; }
+  .info__name { max-width: 260px; }   /* the name takes two lines in both languages */
+  .info__quote { margin: 32px 0 0; text-align: left; }
+  .info__cols { grid-template-columns: 1fr; row-gap: 40px; margin-top: 48px; }
+  .info__about .label { margin-bottom: 20px; }
+  .info__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; }   /* based | background, skills | software, approach */
+  .info__facts .label { margin-bottom: 8px; }
+  .contact { min-height: 0; padding-bottom: 40px; }
+  .contact__headline { margin-top: 40px; }
+  .contact__cols { margin-top: 40px; row-gap: 28px; }
+  .contact__list { gap: 28px; }
+  .contact__group, .contact__list--social { gap: 8px; }
+  .footer { padding-top: 72px; }
+  .menu__link { font-size: 28px; }
+  .menu__sub { font-size: 15px; }   /* every title of the work list on one line at 375px */
+  html[lang="ru"] .menu__sub { font-size: 14px; }
+  .menu__bottom { bottom: 32px; }
+  .case { padding-top: 88px; }
+  .case__media--grid { grid-template-columns: 1fr 1fr; }
+  .outro { margin-top: 80px; }
+  .outro > .outro__p { margin-top: 20px; }
+  .site-window { aspect-ratio: 4 / 5; }   /* a taller window than the desktop's 16:9, so the first screen of the site is seen */
+  .site-bar__btn { width: 44px; height: 36px; }   /* a finger-sized target for the expand / close icon */
+}

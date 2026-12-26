@@ -149,7 +149,8 @@ html[lang="ru"] .th-comp-labels__t { font-size: 86%; }
 
 /* ---------- tablet and below: single column ---------- */
 @media (max-width: 900px) {
-  .th-section, .th-site, .th-footer { margin-top: 96px; }
+  .th-section, .th-footer { margin-top: 96px; }
+  .th-site-window { margin-top: 48px; }
   .th-h2 + .th-p { margin-top: 24px; }
   .th-p + .th-p { margin-top: 20px; }
   .th-figure, .th-refs, .th-principles, .th-invisible { margin-top: 32px; }
@@ -161,14 +162,23 @@ html[lang="ru"] .th-comp-labels__t { font-size: 86%; }
 }
 
 @media (max-width: 600px) {
-  .th { padding-top: 88px; }
-  .th-section, .th-site, .th-footer { margin-top: 64px; }
-  .th-refs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .th-principles { display: block; }
-  .th-principles dd { margin: 6px 0 20px; }
+  .th { padding: 88px var(--pad) 40px; }
+  .th-p { text-wrap: pretty; }   /* a narrow column: even lines would leave the right side empty */
+  .th-hero__meta { flex-direction: column; gap: 4px; }   /* industry / role / year one under another */
+  .th-section, .th-invisible { margin-top: 80px; }   /* INVISIBLE CONNECTION is a chapter of its own on phones */
+  .th-h2 + .th-p { margin-top: 20px; }
+  .th-figure, .th-refs { margin-top: 28px; }
+  .th-refs .th-figure { margin-top: 0; }
+  .th-principles { margin-top: 20px; display: block; }   /* the list continues the sentence before it */
+  .th-principles dt br { display: none; }
+  .th-principles dd { margin: 8px 0 20px; }
   .th-principles dd:last-child { margin-bottom: 0; }
-  .th-hero__meta { flex-direction: column; gap: 4px; }   /* industry / role / year one under another, as on the Human × AI page */
-  .th-challenge__note br, .th-principles dt br { display: none; }   /* «3 hours / one complete / concept» and «/ баланс контента» on one line */
+  .th-challenge__note { margin-top: 28px; }
+  .th-challenge__note br { display: none; }   /* «3 hours / one complete / concept» on one line */
+  .th-challenge__img { margin-top: 10px; }
+  .th-refs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .th-site-window { margin-top: 32px; }
+  .th-footer { margin-top: 64px; }
 }
 
 /* ---- FINAL WEBSITE as in Figma: 253px at 1440 (17.57vw), starting 20px left of the screen edge, so only the
