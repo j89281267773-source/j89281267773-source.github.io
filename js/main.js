@@ -263,6 +263,21 @@ if (workToggle) {
   }, { passive: true });
 })();
 
+/* ---------- Human x AI: the rows of the website's speculative section open and close ---------- */
+document.querySelectorAll('.js-acc-open').forEach((btn) => {
+  const item = btn.closest('.ha-acc__item');
+  const panel = document.getElementById(btn.getAttribute('aria-controls'));
+  const close = panel.querySelector('.js-acc-close');
+  const set = (open) => {
+    item.classList.toggle('is-open', open);
+    panel.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    (open ? close : btn).focus({ preventScroll: true });
+  };
+  btn.addEventListener('click', () => set(true));
+  close.addEventListener('click', () => set(false));
+});
+
 /* ---------- reveal on scroll ---------- */
 (() => {
   const targets = [...document.querySelectorAll('main img, main .site-window')]
