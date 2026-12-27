@@ -164,7 +164,7 @@ html[lang="ru"] .th-comp-labels__t { font-size: 86%; }
 @media (max-width: 600px) {
   .th { padding: 88px var(--pad) 40px; }
   .th-p { text-wrap: pretty; }   /* a narrow column: even lines would leave the right side empty */
-  .th-hero__meta { flex-direction: column; gap: 4px; }   /* industry / role / year one under another */
+  .th-hero__meta { flex-direction: column; align-items: center; gap: 4px; }   /* industry / role / year one under another, centred */
   .th-section, .th-invisible { margin-top: 80px; }   /* INVISIBLE CONNECTION is a chapter of its own on phones */
   .th-h2 + .th-p { margin-top: 20px; }
   .th-figure, .th-refs { margin-top: 28px; }
@@ -177,6 +177,16 @@ html[lang="ru"] .th-comp-labels__t { font-size: 86%; }
   .th-challenge__note br { display: none; }   /* «3 hours / one complete / concept» on one line */
   .th-challenge__img { margin-top: 10px; }
   .th-refs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  /* the wireframe is cropped to its drawing, the names of the blocks are set in a readable size and may take two lines */
+  .th-composition__img { overflow: hidden; }
+  .th-composition__img img { width: 122%; max-width: none; margin-left: -8.3%; }
+  .th-comp-labels { left: 51.5%; width: 48.5%; background: #ebe7e2; }   /* the colour of the picture at the seam */
+  .th-comp-labels li { padding-right: 4px; font-size: 13px; line-height: 1.1; white-space: normal; }
+  .th-comp-labels li::before { width: 4px; height: 4px; margin-left: 4px; }
+  .th-comp-labels__n::before { width: 10px; margin-right: 6px; }
+  .th-comp-labels__t { margin-left: 8px; }
+  .th-comp-labels__t::before { display: none; }
+  html[lang="ru"] .th-comp-labels__t { font-size: 100%; }
   .th-site-window { margin-top: 32px; }
   .th-footer { margin-top: 64px; }
 }

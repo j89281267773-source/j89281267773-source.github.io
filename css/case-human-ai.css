@@ -153,15 +153,26 @@
 @media (max-width: 600px) {
   .ha { padding: 88px var(--pad) 40px; }
   .ha-p { text-wrap: pretty; }   /* a narrow column: even lines would leave the right side empty */
-  .ha-hero__meta { flex-direction: column; gap: 4px; }
+  .ha-hero__meta { flex-direction: column; align-items: center; gap: 4px; }
   .ha-hero__title { font-size: 7vw; }   /* two lines in both languages: HUMAN × AI: / COMPOSITION 3.44 */
   .ha-section { margin-top: 80px; }
   .ha-h { margin-bottom: 20px; }
-  .ha-auth { row-gap: 20px; }
+  /* title, question, label, picture, text: the label sits right above its picture */
+  .ha-auth { display: flex; flex-direction: column; gap: 0; }
+  .ha-auth .ha-h { margin-bottom: 20px; }
+  .ha-auth__text { display: contents; }
+  .ha-keys { order: 1; margin: 28px 0 10px; }
+  .ha-auth__img { order: 2; margin: 0; }
+  .ha-auth__text .ha-p { order: 3; margin-top: 28px; }
+  .ha-auth__text .ha-p + .ha-p { margin-top: 20px; }
   .ha-auth__bar { display: none; }   /* the black bar belongs to the desktop grid */
-  .ha-auth__img { margin: 8px 0; }   /* 28px to the picture on either side */
-  .ha-mood { gap: 12px; margin-top: 28px; }
-  .ha-mood__cat { aspect-ratio: 5 / 2; }   /* the four category plates stay small */
+  /* the moodboard is one tight mosaic without holes: three pictures, the four plates beside a tall one, three pictures, two */
+  .ha-mood { grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 8px; margin-top: 28px; }
+  .ha-mood__item { grid-column: span 8; aspect-ratio: 3 / 4; }
+  .ha-mood__i06 { position: relative; left: 0; top: 0; grid-column: span 6; grid-row: span 2; aspect-ratio: auto; }
+  .ha-mood__i06 img { position: absolute; inset: 0; }
+  .ha-mood__cat { grid-column: span 9; aspect-ratio: 3 / 2; font-size: min(10.5px, 2.8vw); }
+  .ha-mood__i04, .ha-mood__i09 { grid-column: span 12; aspect-ratio: 5 / 6; }
   .ha-vr__synthesis { margin-top: 28px; }
   .ha-gp { margin-top: 28px; }
   .ha-side { margin-top: 10px; }

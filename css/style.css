@@ -531,5 +531,10 @@ body.has-site-open { overflow: hidden; }
   .outro { margin-top: 80px; }
   .outro > .outro__p { margin-top: 20px; }
   .site-window { aspect-ratio: 4 / 5; }   /* a taller window than the desktop's 16:9, so the first screen of the site is seen */
-  .site-bar__btn { width: 44px; height: 36px; }   /* a finger-sized target for the expand / close icon */
+  .site-bar { height: 24px; padding: 0; justify-content: flex-end; }   /* a thin strip with the icon alone */
+  .site-bar__dots { display: none; }
+  .site-bar__btn { position: relative; width: 44px; height: 24px; }
+  .site-bar__btn::after { content: ''; position: absolute; inset: 0 0 -20px; }   /* the finger's target is 44px high, the strip stays thin */
+  .site-bar__btn svg { width: 14px; height: 14px; }
+  .site-window.is-open .site-bar, .site-window.is-open .site-bar__btn { height: 44px; }   /* full screen: the cross is easy to hit */
 }
