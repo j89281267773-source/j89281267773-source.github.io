@@ -166,18 +166,17 @@
   .ha-auth__text .ha-p { order: 3; margin-top: 28px; }
   .ha-auth__text .ha-p + .ha-p { margin-top: 20px; }
   .ha-auth__bar { display: none; }   /* the black bar belongs to the desktop grid */
-  /* the four directions one under another, each name above its own references: the same pictures that stand by its plate on the desktop */
-  .ha-mood { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 12px; margin-top: 28px; }
-  .ha-mood__item { grid-column: span 3; aspect-ratio: 5 / 6; }
-  .ha-mood__cat { display: block; grid-column: 1 / -1; aspect-ratio: auto; background: none; color: var(--ink); font-size: 14px; }
+  /* the text above names four directions: one picture under each name, chosen by the owner; the other references stay on the desktop */
+  .ha-mood { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; margin-top: 28px; }
+  .ha-mood__item { display: none; aspect-ratio: 5 / 6; }
+  .ha-mood__cat { display: block; aspect-ratio: auto; background: none; color: var(--ink); font-size: 13px; }
   .ha-mood__cat::before { content: '/ '; }
-  .ha-mood__cat ~ .ha-mood__cat { margin-top: 18px; }
-  .ha-mood__c1 { order: 1; } .ha-mood__i10, .ha-mood__i03 { order: 2; }
-  .ha-mood__c2 { order: 3; } .ha-mood__i05, .ha-mood__i06 { order: 4; }
-  .ha-mood__c3 { order: 5; } .ha-mood__i02, .ha-mood__i01, .ha-mood__i09 { order: 6; grid-column: span 2; }
-  .ha-mood__c4 { order: 7; } .ha-mood__i04, .ha-mood__i08 { order: 8; }
+  .ha-mood__i10, .ha-mood__i05, .ha-mood__i02, .ha-mood__i08 { display: block; }
+  .ha-mood__c1 { order: 1; } .ha-mood__c2 { order: 2; }
+  .ha-mood__i10 { order: 3; } .ha-mood__i05 { order: 4; }
+  .ha-mood__c3 { order: 5; margin-top: 14px; } .ha-mood__c4 { order: 6; margin-top: 14px; }
+  .ha-mood__i02 { order: 7; } .ha-mood__i08 { order: 8; }
   .ha-mood__i10 img { object-position: bottom; }
-  .ha-mood__i06 img, .ha-mood__i04 img { object-position: top; }   /* 04: the watermark in its lower corner stays out of the frame */
   .ha-vr__synthesis { margin-top: 28px; }
   .ha-side { order: 1; margin: 28px 0 10px; }   /* the label stands above the picture */
   .ha-gp { order: 2; margin-top: 0; }
