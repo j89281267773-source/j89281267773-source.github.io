@@ -176,7 +176,9 @@ html[lang="ru"] .th-comp-labels__t { font-size: 86%; }
   .th-challenge__note { margin-top: 28px; }
   .th-challenge__note br { display: none; }   /* «3 hours / one complete / concept» on one line */
   .th-challenge__img { margin-top: 10px; }
-  .th-refs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .th-refs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; align-items: end; }
+  .th-ref { display: flex; flex-direction: column; }
+  .th-ref figcaption { order: -1; margin: 0 0 10px; }   /* small labels stand above their picture */
   /* the wireframe is cropped to its drawing, the names of the blocks are set in a readable size and may take two lines */
   .th-composition__img { overflow: hidden; }
   .th-composition__img img { width: 122%; max-width: none; margin-left: -8.3%; }

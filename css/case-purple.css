@@ -259,15 +259,18 @@
   .pa-grid { row-gap: 28px; }
   .pa-h2 + p { margin-top: 20px; }
   /* the idea: title and text first, then the two pictures as a small pair */
-  .pa-idea { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+  .pa-idea { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; align-items: end; }
+  .pa-idea__lightning, .pa-chapter { display: flex; flex-direction: column; }
+  .pa-page .pa-idea__caption, .pa-page .pa-chapter figcaption { order: -1; margin: 0 0 10px; }   /* labels stand above their picture */
   .pa-idea__text { order: -1; grid-column: 1 / -1; }
   .pa-idea__lightning img, .pa-idea__structure img { aspect-ratio: 1; }
-  .pa-idea__caption { margin-top: 10px; white-space: nowrap; }
+  .pa-idea__caption { white-space: nowrap; }
   .pa-idea__caption br { display: none; }   /* «purple / perception / transition» on one line */
   .pa-between__head { row-gap: 0; }   /* the paragraph brings its own 20px */
-  .pa-chapters { gap: 20px 12px; margin-top: 28px; }
+  .pa-chapters { gap: 20px 12px; margin-top: 28px; align-items: end; }
+  .pa-chapter__sub { display: block; }   /* every label takes two lines, so the pictures of a row start level */
   .pa-chapters li:last-child { grid-column: 1 / -1; }   /* the fifth chapter closes the grid across the whole width */
-  .pa-chapters li:last-child img { aspect-ratio: 3 / 2; object-position: 50% 72%; }
+  .pa-chapters li:last-child img { aspect-ratio: 5 / 2; object-position: 50% 76%; }   /* a narrow strip: the hand on the water */
   .pa-visual__top { row-gap: 20px; }
   .pa-visual__portrait { display: none; }
   .pa-visual__row { gap: 12px; margin-top: 28px; }

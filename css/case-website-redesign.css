@@ -187,14 +187,18 @@
   .wr-goal__tags, .wr-grid__media { margin-top: 28px; }
   .wr-ds__tags { display: none; }   /* stands beside the title on a desktop; above it on a phone it belongs to nothing */
   .wr-context__tags br, .wr-goal__tags br { display: none; }   /* the small red labels read as one line: city / architecture / people */
-  .wr-context__tags, .wr-goal__media, .wr-logo__cmp { margin-top: 10px; }   /* a label sits 10px from its image */
+  /* small red labels always stand above their picture, 10px from it */
+  .wr-context__tags { order: 1; }
+  .wr-context__media { order: 2; }
+  .wr-context__media, .wr-goal__media, .wr-logo__cmp { margin-top: 10px; }
+  .wr-scale__large, .wr-scale__small { display: flex; flex-direction: column; }
   /* contrast in scale: a large project takes the whole width, the small ones half of it each */
   .wr-crop--large { aspect-ratio: 3 / 2; }
   .wr-crop--large img { top: 0; }
   .wr-scale__small { margin-top: 20px; }
   .wr-scale__stack { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .wr-scale__stack img { aspect-ratio: 3 / 2; }
-  .wr-scale figcaption { margin-top: 10px; }
+  .wr-scale figcaption { order: -1; margin: 0 0 10px; }
   .wr-logo__tags { flex-direction: row; gap: 8px; }
   .wr-logo__before { width: 40%; }   /* the old logo stays readable */
   .wr-logo__cmp { gap: 16px; }
