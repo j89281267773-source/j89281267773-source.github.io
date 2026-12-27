@@ -152,8 +152,10 @@ dl, dd, figure, h1, h2, h3, h4, p { margin: 0; }
 /* work */
 .work__link { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
 .work__name, .work__tag { transition: color .25s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
-.work__link:hover, .work__link:focus-visible { transform: translateX(10px); }
-.work__link:hover .work__tag, .work__link:focus-visible .work__tag { transform: translateX(6px); }
+@media (hover: hover) and (min-width: 901px) {
+  .work__link:hover, .work__link:focus-visible { transform: translateX(10px); }
+  .work__link:hover .work__tag, .work__link:focus-visible .work__tag { transform: translateX(6px); }
+}
 .work__list {
   margin-top: 80px;   /* in flow, 80px under the title, as it sat in the 551px frame; the section ends with the list */
   display: flex; flex-direction: column; align-items: center; gap: 8px;
@@ -179,10 +181,18 @@ dl, dd, figure, h1, h2, h3, h4, p { margin: 0; }
   white-space: nowrap;
   color: var(--red);
 }
-.work__link:hover .work__name,
-.work__link:focus-visible .work__name { color: var(--red); }
-.work__link:hover .work__tag,
-.work__link:focus-visible .work__tag { color: var(--mute); }
+@media (hover: hover) and (min-width: 901px) {
+  .work__link:hover .work__name,
+  .work__link:focus-visible .work__name { color: var(--red); }
+  .work__link:hover .work__tag,
+  .work__link:focus-visible .work__tag { color: var(--mute); }
+}
+/* phones and tablets: nothing slides; the title answers the finger, turning red and sinking a little while it is pressed */
+@media (hover: none), (max-width: 900px) {
+  .work__link { -webkit-tap-highlight-color: transparent; }
+  .work__link:active { transform: scale(.97); }
+  .work__link:active .work__name { color: var(--red); }
+}
 
 /* info */
 .info__grid {
@@ -425,6 +435,7 @@ body.is-leaving { opacity: 0; transition: opacity .22s ease; }
 @media (max-width: 900px) {
   .info__grid { grid-template-columns: 1fr; row-gap: 40px; margin-top: 64px; }
   .info__photo { max-width: 464px; }
+  .info__photo img { height: auto; }   /* without it the height="1100" of the tag stretches the photo */
   .info__quote { margin-top: 48px; }
   .info__cols { margin-top: 56px; max-width: none; }
   .contact__cols { grid-template-columns: 1fr; row-gap: 40px; margin-top: 56px; }
@@ -489,6 +500,7 @@ body.has-site-open { overflow: hidden; }
   .hero__photo { position: static; width: 70%; margin-left: auto; }
   .topbar::before { opacity: 1; }   /* the photo reaches the bar within the first 120px of scrolling: the band is always there, in the page colour */
   .hero__meta { position: static; margin-top: auto; padding: 32px 0 20px; flex-direction: column; align-items: flex-start; gap: 8px; }   /* the meta line and the name make one group at the bottom */
+  .hero__meta .link { display: none; }   /* the e-mail stays in the menu and in KONTAKT */
   .meta { gap: 12px; font-size: min(16px, 4vw); }   /* «веб-дизайнер / личное портфолио / 2026» keeps its side margins on narrow phones */
   .section { padding-top: 80px; }
   .work__list { margin-top: 40px; gap: 28px; }
@@ -496,6 +508,7 @@ body.has-site-open { overflow: hidden; }
   .work__name { font-size: 22px; }   /* PURPLE AESTHETICS still on one line */
   html[lang="ru"] .work__name { font-size: 20px; }
   .info__grid { margin-top: 40px; row-gap: 32px; }
+  .info__photo img { aspect-ratio: 825 / 520; object-position: 50% 22%; }   /* a wide crop: the face and the hand */
   .info__photo figcaption { margin-top: 10px; }
   .info__name { max-width: 260px; }   /* the name takes two lines in both languages */
   .info__quote { margin: 32px 0 0; text-align: left; }

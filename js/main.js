@@ -257,6 +257,9 @@ if (workToggle) {
   targets.forEach((el) => io.observe(el));
 })();
 
+/* iPhone Safari shows :active (the pressed state of the work list) only if the page listens for touches */
+document.addEventListener('touchstart', () => {}, { passive: true });
+
 /* ---------- work list: a small preview of the project follows the cursor ---------- */
 (() => {
   const links = document.querySelectorAll('.work__link[data-preview]');
