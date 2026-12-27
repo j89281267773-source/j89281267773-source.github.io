@@ -487,6 +487,7 @@ body.has-site-open { overflow: hidden; }
   /* home: the photo takes most of the width under the bar, the meta line floats between it and the name at the bottom */
   .hero { display: flex; flex-direction: column; padding: 72px var(--pad) 27vw; }   /* the bottom padding is the room for OLGA */
   .hero__photo { position: static; width: 70%; margin-left: auto; }
+  .topbar::before { opacity: 1; }   /* the photo reaches the bar within the first 120px of scrolling: the band is always there, in the page colour */
   .hero__meta { position: static; margin-top: auto; padding: 32px 0 20px; flex-direction: column; align-items: flex-start; gap: 8px; }   /* the meta line and the name make one group at the bottom */
   .meta { gap: 12px; font-size: min(16px, 4vw); }   /* «веб-дизайнер / личное портфолио / 2026» keeps its side margins on narrow phones */
   .section { padding-top: 80px; }
