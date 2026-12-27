@@ -245,6 +245,24 @@ if (workToggle) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fold(); });
 })();
 
+/* ---------- case pages: the window lets the page scroll past it; after a pause the site itself scrolls ----------
+   While the page is scrolling (its scroll events keep coming, momentum included) every window is "passive":
+   overflow hidden, so the wheel or the finger over it still moves the page. SETTLE ms after the last page
+   scroll the windows take the scroll again. In full screen the window scrolls on its own and is never passive. */
+(() => {
+  const wins = document.querySelectorAll('.site-window');
+  if (!wins.length) return;
+  const SETTLE = 800;
+  let timer = 0;
+  const setPassive = (on) => wins.forEach((w) => w.classList.toggle('is-passive', on));
+  window.addEventListener('scroll', () => {
+    if (document.body.classList.contains('has-site-open')) return;
+    setPassive(true);
+    clearTimeout(timer);
+    timer = setTimeout(() => setPassive(false), SETTLE);
+  }, { passive: true });
+})();
+
 /* ---------- reveal on scroll ---------- */
 (() => {
   const targets = [...document.querySelectorAll('main img, main .site-window')]

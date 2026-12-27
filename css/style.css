@@ -455,10 +455,16 @@ html[lang="ru"] .contact__headline { font-size: clamp(24px, 4.1vw, 60px); max-wi
 .site-window {
   aspect-ratio: 1312 / 704;
   overflow-y: auto; overflow-x: hidden;   /* no overscroll-behavior: at the end of the site the page itself scrolls on */
+  scrollbar-gutter: stable;               /* the width does not jump when the window stops scrolling for a moment (below) */
   background: #fff;
   scrollbar-width: thin;                  /* a thin thumb without a track shows that the site scrolls, and is no frame */
   scrollbar-color: rgba(0, 0, 0, .35) transparent;
+  transition: box-shadow .25s ease;
 }
+/* while the page itself is being scrolled the window lets the wheel through, so a reader on the way down is not caught
+   in the site; once the scrolling has settled (main.js, ~0.8 s) the site takes the wheel again, and under the pointer
+   the hairline darkens a touch to say so */
+.site-window.is-passive:not(.is-open) { overflow-y: hidden; }
 .site-window img { display: block; width: 100%; height: auto; }
 .site-window img + img { margin-top: -1px; }   /* slices overlap by a pixel, so no seam shows between them */
 .site-window--dark { background: #000; scrollbar-color: rgba(255, 255, 255, .4) transparent; }
@@ -481,6 +487,10 @@ html[lang="ru"] .contact__headline { font-size: clamp(24px, 4.1vw, 60px); max-wi
 .site-window--dark .site-bar { background: #1c1c1c; }
 .site-window--dark .site-bar__dots i { background: #4d4d4d; }
 .site-window--dark .site-bar__btn { color: #b5b5b5; }
+@media (hover: hover) {
+  .site-window:not(.is-passive):not(.is-open):hover { box-shadow: inset 0 0 0 1px #cdcdcd; }
+  .site-window--dark:not(.is-passive):not(.is-open):hover { box-shadow: inset 0 0 0 1px #3a3a3a; }
+}
 /* full screen: the window covers the screen and scrolls on its own; the cross in its bar or Esc folds it back */
 .site-window.is-open {
   position: fixed; inset: 0; z-index: 60;
