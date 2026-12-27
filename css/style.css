@@ -541,6 +541,7 @@ body.has-site-open { overflow: hidden; }
   .outro { margin-top: 80px; }
   .outro > .outro__p { margin-top: 20px; }
   .site-window { aspect-ratio: 4 / 5; }   /* a taller window than the desktop's 16:9, so the first screen of the site is seen */
+  .site-window img + img { margin-top: 0; }   /* the slices are five times smaller here: the desktop's one-pixel overlap ate the tops of the letters on a seam */
   .site-bar { height: 24px; padding: 0; justify-content: flex-end; }   /* a thin strip with the icon alone */
   .site-bar__dots { display: none; }
   .site-bar__btn { position: relative; width: 44px; height: 24px; }
