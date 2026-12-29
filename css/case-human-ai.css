@@ -133,7 +133,7 @@ button.ha-acc__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px;
 .ha-acc__item.is-open > .ha-acc__btn { display: none; }
 .ha-acc__panel { position: relative; }
 .ha-acc__panel img { display: block; width: 100%; height: auto; }
-.ha-acc__close { position: absolute; left: 3cqw; top: 0; width: 24cqw; height: 4.6cqw; padding: 0; border: 0; background: none; cursor: pointer; }
+.ha-acc__close { position: absolute; left: 1cqw; top: 0; width: 47cqw; height: 4.2cqw; padding: 0; border: 0; background: none; cursor: pointer; }
 .ha-acc__close:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 
 /* 07 final website */
