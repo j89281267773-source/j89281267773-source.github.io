@@ -211,10 +211,13 @@ button.ha-acc__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px;
   .ha-tp { margin-top: 28px; }
   .ha-site { margin-top: 32px; }
   .ha-foot { margin-top: 64px; }
-  /* the live rows are 12px high on a phone: the finger gets about 44px, the drawing stays as it is */
+  /* the live rows would be 12px high, 17px apart: taller and further apart for the finger, the lettering as it is;
+     the touch areas meet halfway between the rows and never overlap, or a tap opens the neighbour */
+  .ha-acc__list { gap: 10px; }
+  .ha-acc__btn { height: 24px; }
   button.ha-acc__btn { position: relative; }
-  button.ha-acc__btn::after { content: ''; position: absolute; inset: -26px 0 -6px; }
-  .ha-acc__close { top: -20px; width: 50cqw; height: 44px; }
+  button.ha-acc__btn::after { content: ''; position: absolute; inset: -6px 0; }   /* 5px + the 1px border */
+  .ha-acc__close { top: -5px; width: 50cqw; height: 44px; }
   .outro--ha .ha-h { font-size: min(32px, 8.2vw); }   /* FROM PROCESS on one line: two lines, like the Russian */
   html[lang="ru"] .ha-type .ha-h { font-size: min(28px, 7.2vw); }   /* ТЕКСТ КАК ОБРАЗ on one line, like TYPE AS IMAGE */
 }
