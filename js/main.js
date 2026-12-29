@@ -245,22 +245,43 @@ if (workToggle) {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fold(); });
 })();
 
-/* ---------- case pages: the window lets the page scroll past it; after a pause the site itself scrolls ----------
-   While the page is scrolling (its scroll events keep coming, momentum included) every window is "passive":
-   overflow hidden, so the wheel or the finger over it still moves the page. SETTLE ms after the last page
-   scroll the windows take the scroll again. In full screen the window scrolls on its own and is never passive. */
+/* ---------- case pages: a scroll gesture that starts with the window on the screen scrolls the site in it;
+   any other scrolls the page past it ----------
+   The choice is made once per gesture (the first wheel tick after a pause, or the finger touching the screen)
+   and holds through its momentum. A "passive" window has its overflow hidden, so the wheel or the finger over
+   it moves the page. Between gestures each window shows what the next one will do: the hover ring is on only
+   when the window is (almost) wholly on the screen. In full screen the window scrolls on its own. */
 (() => {
-  const wins = document.querySelectorAll('.site-window');
+  const wins = [...document.querySelectorAll('.site-window')];
   if (!wins.length) return;
-  const SETTLE = 800;
-  let timer = 0;
-  const setPassive = (on) => wins.forEach((w) => w.classList.toggle('is-passive', on));
-  window.addEventListener('scroll', () => {
-    if (document.body.classList.contains('has-site-open')) return;
-    setPassive(true);
-    clearTimeout(timer);
-    timer = setTimeout(() => setPassive(false), SETTLE);
+  const GAP = 150;   // ms without a wheel tick that ends a gesture
+  let locked = false, lastWheel = 0, lastScroll = 0, timer = 0;
+  const inView = (w) => {
+    const r = w.getBoundingClientRect();
+    const seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+    return seen >= 0.9 * Math.min(r.height, innerHeight - 60);
+  };
+  const apply = (allPassive) => wins.forEach((w) => w.classList.toggle('is-passive', allPassive || !inView(w)));
+  const end = () => { locked = false; apply(false); };
+  const hold = () => { clearTimeout(timer); timer = setTimeout(end, GAP + 100); };
+  const begin = (allPassive) => { locked = true; apply(allPassive); hold(); };
+  const fullScreen = () => document.body.classList.contains('has-site-open');
+  window.addEventListener('wheel', () => {
+    if (fullScreen()) return;
+    const now = performance.now();
+    if (now - lastWheel > GAP) begin(false); else hold();
+    lastWheel = now;
+  }, { passive: false });   // blocking, so the choice is made before the first tick scrolls anything
+  window.addEventListener('touchstart', () => {
+    if (fullScreen()) return;
+    begin(performance.now() - lastScroll < 100);   // a finger that catches the page mid-flight keeps scrolling the page
   }, { passive: true });
+  window.addEventListener('scroll', () => {
+    lastScroll = performance.now();
+    if (locked) hold(); else apply(false);
+  }, { passive: true });
+  window.addEventListener('resize', () => apply(false));
+  apply(false);
 })();
 
 /* ---------- Human x AI: the rows of the website's speculative section open and close ---------- */
@@ -270,7 +291,6 @@ document.querySelectorAll('.js-acc-open').forEach((btn) => {
   const close = panel.querySelector('.js-acc-close');
   const set = (open) => {
     item.classList.toggle('is-open', open);
-    panel.hidden = !open;
     btn.setAttribute('aria-expanded', String(open));
     (open ? close : btn).focus({ preventScroll: true });
   };

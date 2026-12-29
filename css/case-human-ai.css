@@ -120,7 +120,7 @@
   border: max(1px, 0.1cqw) solid #fff; border-radius: 999px; background: none; color: #fff;
   font: inherit; font-size: 2.744cqw; line-height: 1; letter-spacing: -0.01em; text-align: left; white-space: nowrap;
 }
-button.ha-acc__btn { cursor: pointer; transition: background-color .2s ease; }
+button.ha-acc__btn { cursor: pointer; transition: background-color .2s ease, height .4s ease, opacity .25s ease, border-width .4s ease; }
 button.ha-acc__btn:hover { background: rgba(255, 255, 255, .08); }
 button.ha-acc__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .ha-acc__plus { position: relative; flex: none; width: 1.88cqw; height: 1.88cqw; }
@@ -129,10 +129,18 @@ button.ha-acc__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px;
   width: 100%; height: 0.457cqw; border-radius: 999px; background: #fff;
 }
 .ha-acc__plus::after { width: 0.457cqw; height: 100%; }
-/* open: the row gives way to the screen, whose own "▼ Смысл как процесс" heading folds it back */
-.ha-acc__item.is-open > .ha-acc__btn { display: none; }
-.ha-acc__panel { position: relative; }
-.ha-acc__panel img { display: block; width: 100%; height: auto; }
+/* open: the row folds away while the screen unfolds under it (a grid row growing from 0fr to 1fr);
+   the screen's own "▼ …" heading folds it back. The pictures load with the page, so nothing waits on a click */
+.ha-acc__item.is-open > .ha-acc__btn { height: 0; opacity: 0; border-width: 0; overflow: hidden; pointer-events: none; }
+.ha-acc__panel {
+  position: relative; display: grid; grid-template-rows: 0fr; visibility: hidden;
+  transition: grid-template-rows .45s ease, visibility 0s linear .45s;
+}
+.ha-acc__item.is-open > .ha-acc__panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s, 0s; }
+.ha-acc__body { min-height: 0; overflow: hidden; }
+.ha-acc__panel img { display: block; width: 100%; height: auto; opacity: 0; transform: translateY(-1.5cqw); transition: opacity .3s ease, transform .45s ease; }
+.ha-acc__item.is-open img { opacity: 1; transform: none; transition-delay: .1s, 0s; }
+@media (prefers-reduced-motion: reduce) { .ha-acc__btn, .ha-acc__panel, .ha-acc__panel img { transition: none; } }
 .ha-acc__close { position: absolute; left: 1cqw; top: 0; width: 47cqw; height: 4.2cqw; padding: 0; border: 0; background: none; cursor: pointer; }
 .ha-acc__close:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 
